@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (27)
+## Features (28)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **building-activation-schema** [done] (.kb/cards/building-activation-schema.md) Migration 28 : conditions d activation des bâtiments — Migration 28 : conditions d'activation de la capacité d'un bâtiment. — files: db/28_activation_batiments.sql
@@ -30,6 +30,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **forum-google-schema** [done] (.kb/cards/forum-google-schema.md) Migrations 38-40 : carte des ressources par monde, connexion Google, forum et pages légales — Schéma de la carte des ressources par monde (38), de la connexion Google (39), du forum public et des pages légales (40) ; en-têtes Nginx et réglages d'environnement associés. — files: db/38_carte_par_monde.sql, db/39_connexion_google.sql, db/40_forum_annonces.sql, nginx/nginx.conf (+3)
 - **item-stats-schema** [done] (.kb/cards/item-stats-schema.md) Migration 26 : bonus de caractéristiques des objets (trigger trg_item_bonus), armure magique de base — Migration 26 : bonus de caractéristiques des objets reportés sur la fiche du personnage, armure magique de base, bonus d'armure magique pour l'occupant d'un bâtiment. — files: db/37_puissance_distance.sql, db/36_portee_armes.sql, db/26_objets_caracteristiques.sql, db/32_equipement_carte.sql (+1)
 - **layers-combat-schema** [done] (.kb/cards/layers-combat-schema.md) Migration 46 : couche air des positions, arme à distance, XP de combat / entraînement, XP au coup des monstres — Schéma du lot du 2026-11-27 : deux entités par case (une au sol, une dans les airs), arme à distance, XP de combat et d entraînement par rang, XP au coup par type de monstre. — files: db/46_couches_portee_xp.sql, db/47_xp_defauts_structures.sql
+- **market-scrolls-schema** [done] (.kb/cards/market-scrolls-schema.md) Migration 52 : annonces de ressources au marché, sorts de la boutique convertis en parchemins — Un sort ne se vend plus : le marché accepte objets et ressources, la boutique vend des parchemins de sort. — files: db/52_marche_parchemins_de_sort.sql
 - **monster-mounts-schema** [done] (.kb/cards/monster-mounts-schema.md) Migration 25 : monstres servant de monture (projection mounts, trigger sync_mount) — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 25 : fusion monstres / montures. — files: db/35_xp_reapparition.sql, db/25_monstres_montures.sql
 - **mount-call-schema** [done] (.kb/cards/mount-call-schema.md) Migration 29 : montures invocables à pied, équipement des montures — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 29 : identifiant des montures possédées, lien invocation → monture / type de monstre, équipemen — files: db/29_montures_invocables.sql
 - **races-clock-schema** [done] (.kb/cards/races-clock-schema.md) Migrations 17-18 : apparition, limites et équipement de départ par race, horloge du monde, trigger de création aligné — Migrations 17 et 18 : réglages des races (zone d'apparition, limites, équipement de départ), horloge du monde persistante, et trigger de création de personnage aligné sur ces réglages avec exemption d — files: db/17_races_apparition_horloge.sql, db/18_depart_par_race.sql
@@ -97,6 +98,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - `db/49_activations_xp_totale.sql`
 - `db/50_types_structures_or_coffre.sql`
 - `db/51_rayon_bonus_structures.sql`
+- `db/52_marche_parchemins_de_sort.sql`
 - `docker-compose.dev.yml` — DEV — projet "angemoniaque-dev" : conteneurs ange-dev-*, base/volumes/réseau séparés de la prod, ports différe
 - `docker-compose.prod.yml` — PROD — projet "angemoniaque-prod" : conteneurs ange-prod-*, volumes et réseau propres, images :prod
 - `docker-compose.yml` — Dépôt infra : orchestre TOUT (db, cache, back, front, proxy, outils). Les dépôts backend/ et frontend/ sont cl
