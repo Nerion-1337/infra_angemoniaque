@@ -47,8 +47,11 @@ else
 fi
 
 step "Construction et démarrage ($MODE)"
-"${DC[@]}" up -d --build
-"${DC[@]}" run --rm migrator   # migrations : jouées sur base neuve par Postgres, rattrapées ici sinon
+# Un seul migrateur à la fois : base d'abord, migrations, PUIS le reste (« up » relance le service migrator, qui ne trouve plus rien à faire).
+"${DC[@]}" build
+"${DC[@]}" up -d postgres redis
+"${DC[@]}" run --rm migrator
+"${DC[@]}" up -d
 
 step "Attente du jeu sur $URL"
 for _ in $(seq 1 60); do

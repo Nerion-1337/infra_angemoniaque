@@ -40,8 +40,11 @@ else {
 }
 
 Step "Construction et démarrage ($Mode)"
-Dc up -d --build
+# Un seul migrateur à la fois : base d'abord, migrations, PUIS le reste (« up » relance le service migrator, qui ne trouve plus rien à faire).
+Dc build
+Dc up -d postgres redis
 Dc run --rm migrator
+Dc up -d
 
 Step "Attente du jeu sur $Url"
 for ($i = 0; $i -lt 60; $i++) {

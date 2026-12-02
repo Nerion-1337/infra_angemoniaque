@@ -9,7 +9,8 @@
 #   dont le marqueur est absent sont appliqués un par un, dans l'ordre, puis enregistrés.
 #
 # Limites documentées : un fichier appliqué à moitié (crash en cours de fichier) doit être
-# réparé à la main ; une seule instance migrateur par volume (le service compose).
+# réparé à la main ; une seule instance migrateur par volume (le service compose). L'enregistrement tolère
+# un doublon (ON CONFLICT) si deux migrateurs tournent malgré tout en même temps.
 #
 # Usage : sh scripts/migrate.sh
 # Env : PGHOST (postgres), POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, MIGRATIONS_DIR (db)
@@ -69,11 +70,11 @@ for f in "$MIGRATIONS"/*.sql; do
   if [ "$FRESH" = "yes" ]; then mres=t; else mres=$(PSQL -tAc "$(marker "$n")"); fi
   if [ "$mres" = "t" ]; then
     echo "ok (marker)  $n — baseline"
-    PSQL -q -v ON_ERROR_STOP=1 -c "INSERT INTO game_schema.schema_migrations (name) VALUES ('$n');"
+    PSQL -q -v ON_ERROR_STOP=1 -c "INSERT INTO game_schema.schema_migrations (name) VALUES ('$n') ON CONFLICT DO NOTHING;"
     continue
   fi
   echo "apply        $n"
   PSQL -q -v ON_ERROR_STOP=1 -f "$f"
-  PSQL -q -v ON_ERROR_STOP=1 -c "INSERT INTO game_schema.schema_migrations (name) VALUES ('$n');"
+  PSQL -q -v ON_ERROR_STOP=1 -c "INSERT INTO game_schema.schema_migrations (name) VALUES ('$n') ON CONFLICT DO NOTHING;"
 done
 echo "Migrations : OK"
