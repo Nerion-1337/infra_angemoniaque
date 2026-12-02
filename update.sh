@@ -48,10 +48,11 @@ if [ "$MODE" = dev ]; then
   if [ "$NPM_FRONT" = oui ]; then step "Nouvelles dépendances du front"; "${DC[@]}" run --rm --no-deps frontend npm install; fi
   step "Redémarrage du back et du front"
   "${DC[@]}" up -d
-  "${DC[@]}" restart backend frontend
+  "${DC[@]}" restart backend frontend nginx   # nginx : relit sa configuration (montée en lecture seule)
 else
   step "Reconstruction des images et redémarrage"
   "${DC[@]}" up -d --build backend frontend nginx
+  "${DC[@]}" restart nginx   # relit sa configuration (montée en lecture seule)
 fi
 
 step "Dernières migrations jouées"

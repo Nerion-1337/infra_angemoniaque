@@ -58,10 +58,11 @@ if ($Mode -eq 'dev') {
   if ($npmFront) { Step 'Nouvelles dépendances du front'; Dc run --rm --no-deps frontend npm install }
   Step 'Redémarrage du back et du front'
   Dc up -d
-  Dc restart backend frontend
+  Dc restart backend frontend nginx   # nginx : relit sa configuration (montée en lecture seule)
 } else {
   Step 'Reconstruction des images et redémarrage'
   Dc up -d --build backend frontend nginx
+  Dc restart nginx   # relit sa configuration (montée en lecture seule)
 }
 
 Step 'Dernières migrations jouées'
