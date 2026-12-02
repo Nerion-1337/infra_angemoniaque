@@ -48,6 +48,12 @@ else {
   Write-Host '.env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, ADMIN_EMAIL, Google (README).'
 }
 
+# Compte administrateur : demandé s'il n'est pas réglé (le compte inscrit avec cet email devient admin s'il n'y en a encore aucun).
+if (-not (Select-String -Path .env -Pattern '^ADMIN_EMAIL=' -Quiet)) {
+  $admin = Read-Host "Email du compte administrateur (celui avec lequel vous vous inscrivez ou êtes déjà inscrit)"
+  if ($admin) { [IO.File]::AppendAllText((Join-Path $PWD '.env'), "`nADMIN_EMAIL=$admin`n", (New-Object Text.UTF8Encoding $false)); Write-Host 'ADMIN_EMAIL ajouté à .env.' }
+}
+
 Step "Construction et démarrage ($Mode)"
 # Un seul migrateur à la fois : base d'abord, migrations, PUIS le reste (« up » relance le service migrator, qui ne trouve plus rien à faire).
 Dc build

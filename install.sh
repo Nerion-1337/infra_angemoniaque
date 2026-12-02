@@ -54,6 +54,12 @@ else
   echo ".env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, ADMIN_EMAIL, Google (README)."
 fi
 
+# Compte administrateur : demandé s'il n'est pas réglé (le compte inscrit avec cet email devient admin s'il n'y en a encore aucun).
+if ! grep -q '^ADMIN_EMAIL=' .env; then
+  read -r -p "Email du compte administrateur (celui avec lequel vous vous inscrivez ou êtes déjà inscrit) : " admin
+  [ -n "$admin" ] && printf '\nADMIN_EMAIL=%s\n' "$admin" >> .env && echo "ADMIN_EMAIL ajouté à .env."
+fi
+
 step "Construction et démarrage ($MODE)"
 # Un seul migrateur à la fois : base d'abord, migrations, PUIS le reste (« up » relance le service migrator, qui ne trouve plus rien à faire).
 "${DC[@]}" build
