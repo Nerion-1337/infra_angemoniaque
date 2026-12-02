@@ -6,6 +6,8 @@ updated: 2026-12-02
 files:
   - install.sh
   - update.sh
+  - install.ps1
+  - update.ps1
   - Makefile
 symbols:
   - 
@@ -21,8 +23,10 @@ Une commande pour installer le projet en local, une pour tout mettre à jour apr
 - Jamais de `down -v` ni d'écrasement de `.env` : relançables sans risque.
 
 ## Gotchas
-- LF obligatoire (`.gitattributes *.sh eol=lf`) ; Windows : Git Bash ou WSL.
+- Windows : PowerShell ne lance pas un `.sh` → `install.ps1` / `update.ps1`, mêmes étapes. Enregistrés en UTF-8 avec BOM + CRLF (sinon Windows PowerShell 5.1 lit les accents de travers) ; `.env` écrit en UTF-8 SANS BOM (lu par Docker).
+- `.ps1` : `$ErrorActionPreference='Continue'` (en 5.1, 'Stop' fait échouer un programme qui écrit sur stderr) ; échecs testés via `$LASTEXITCODE` puis `throw`. Pas de guillemets doubles dans les arguments passés à docker (5.1 les retire).
+- LF obligatoire pour `.sh` (`.gitattributes`), CRLF pour `.ps1`.
 - `pull` échoue (sortie 1) si le dépôt a des modifications locales ou a divergé : à régler à la main.
 
 ## Tests
-Essai à blanc avec un faux `docker` et des dépôts git locaux (clonage, .env, npm install seulement pour le dépôt modifié, chemin prod).
+Essai à blanc (`.sh` en bash, `.ps1` en pwsh 7 : analyse syntaxique + déroulé dev/prod) avec un faux `docker` et des dépôts git locaux (clonage, .env, npm install seulement pour le dépôt modifié, chemin prod).

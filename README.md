@@ -10,7 +10,8 @@ Ils peuvent tourner en même temps sans s'écraser. Commandes : voir Makefile.
 ## Installer et mettre à jour (scripts tout-en-un, depuis `infra/`)
 - **Première installation** : `./install.sh` (DEV) ou `./install.sh prod`. Vérifie Docker, clone `backend` et `frontend` à côté d'infra s'ils manquent, crée `.env` (JWT_SECRET aléatoire ; relisez les mots de passe), construit, démarre, joue les migrations et attend que le jeu réponde.
 - **Après une modification** (front, back ou base) : `./update.sh` (DEV) ou `./update.sh prod`. `git pull` des trois dépôts, migrations manquantes, `npm install` si `package.json` a changé (DEV), redémarrage (DEV) ou reconstruction des images (PROD), puis affiche les dernières migrations. `--no-pull` : sans `git pull`.
-- Les deux se relancent sans risque : ni `.env` ni la base ne sont effacés. Sous Windows : Git Bash ou WSL.
+- **Windows (PowerShell)** : `.\install.ps1` / `.\update.ps1` (mêmes étapes ; `.\install.ps1 prod`, `.\update.ps1 prod`, `.\update.ps1 -NoPull`). Scripts bloqués : une fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Les `.sh` sont pour Linux / macOS / Git Bash.
+- Les deux se relancent sans risque : ni `.env` ni la base ne sont effacés.
 
 ## Connexion avec Google
 Variables à ajouter dans `.env` (lu par le back) :
