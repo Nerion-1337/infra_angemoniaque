@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Mise à jour après une modification du front, du back ou de la base. Usage, depuis le dossier infra :
+#   ./update.sh            → DEV  : récupère le code, joue les migrations, réinstalle les paquets npm si besoin, redémarre
+#   ./update.sh prod       → PROD : idem, puis reconstruit les images du back et du front
+#   ./update.sh dev --no-pull   → sans git pull (code déjà à jour ou modifié à la main)
+# Sans risque à relancer : les migrations déjà jouées sont sautées (suivi game_schema.schema_migrations) ; rien n'est effacé.
+set -euo pipefail
+cd "$(dirname "$0")"
+MODE=dev PULL=yes
+for a in "$@"; do case "$a" in dev|prod) MODE=$a ;; --no-pull) PULL=no ;; *) echo "Usage : $0 [dev|prod] [--no-pull]"; exit 1 ;; esac; done
+FILE="docker-compose.$MODE.yml"; DC=(docker compose -f "$FILE")
+BACK="${BACKEND_PATH:-../backend}" FRONT="${FRONTEND_PATH:-../frontend}"
+step() { printf '\n\033[1;33m==> %s\033[0m\n' "$*"; }
+[ -f .env ] || { echo ".env manquant : lancez d'abord ./install.sh"; exit 1; }
+
+# Récupère un dépôt ; affiche « oui » si package.json / package-lock.json ont changé.
+pull() {
+  local dir=$1 before; before="$(git -C "$dir" rev-parse HEAD)"
+  if ! git -C "$dir" pull --ff-only >&2; then echo "$dir : pull impossible (modifications locales ou branches divergées) — à régler à la main." >&2; exit 1; fi
+  git -C "$dir" diff --quiet "$before" HEAD -- package.json package-lock.json && echo non || echo oui
+}
+NPM_BACK=non NPM_FRONT=non
+if [ "$PULL" = yes ]; then
+  step "Récupération du code (git pull)"
+  if [ -z "${INFRA_PULLED:-}" ]; then   # infra d'abord : si ce script change, on relance la nouvelle version
+    before="$(git rev-parse HEAD)"; pull . >/dev/null
+    [ "$before" = "$(git rev-parse HEAD)" ] || { echo "infra mis à jour : relance du script"; INFRA_PULLED=1 exec "$0" "$@"; }
+  fi
+  NPM_BACK="$(pull "$BACK")"; NPM_FRONT="$(pull "$FRONT")"
+fi
+
+step "Base de données : migrations manquantes"
+"${DC[@]}" up -d postgres redis
+"${DC[@]}" run --rm migrator
+
+if [ "$MODE" = dev ]; then
+  # Les node_modules vivent dans des volumes : à réinstaller quand les dépendances changent.
+  if [ "$NPM_BACK" = oui ];  then step "Nouvelles dépendances du back";  "${DC[@]}" run --rm --no-deps backend npm install;  fi
+  if [ "$NPM_FRONT" = oui ]; then step "Nouvelles dépendances du front"; "${DC[@]}" run --rm --no-deps frontend npm install; fi
+  step "Redémarrage du back et du front"
+  "${DC[@]}" up -d
+  "${DC[@]}" restart backend frontend
+else
+  step "Reconstruction des images et redémarrage"
+  "${DC[@]}" up -d --build backend frontend nginx
+fi
+
+step "Dernières migrations jouées"
+"${DC[@]}" exec -T postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB" -c "SELECT name, applied_at FROM game_schema.schema_migrations ORDER BY name DESC LIMIT 5"'
+"${DC[@]}" ps
+printf '\n\033[1;32mMise à jour terminée (%s).\033[0m\n' "$MODE"

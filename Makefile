@@ -16,3 +16,6 @@ prod-logs:  ; $(PROD) logs -f backend frontend
 # Rattrape les migrations manquantes sur le volume existant (service migrator idempotent).
 dev-migrate:  ; $(DEV) up -d migrator
 prod-migrate: ; $(PROD) up -d migrator
+# Scripts tout-en-un : installation locale (1re fois) et mise à jour après modification du front, du back ou de la base.
+install: ; ./install.sh dev
+update:  ; ./update.sh dev
