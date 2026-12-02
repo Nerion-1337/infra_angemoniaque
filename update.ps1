@@ -7,8 +7,8 @@ param([ValidateSet('dev', 'prod')][string]$Mode = 'dev', [switch]$NoPull)
 $ErrorActionPreference = 'Continue'   # pas 'Stop' : Windows PowerShell 5.1 ferait échouer un programme qui écrit sur stderr ; les échecs sont testés ($LASTEXITCODE) et levés par throw
 Set-Location $PSScriptRoot
 $File = "docker-compose.$Mode.yml"
-$Back = if ($env:BACKEND_PATH) { $env:BACKEND_PATH } else { '..\backend' }
-$Front = if ($env:FRONTEND_PATH) { $env:FRONTEND_PATH } else { '..\frontend' }
+$Back = if ($env:BACKEND_PATH) { $env:BACKEND_PATH } else { '../backend' }
+$Front = if ($env:FRONTEND_PATH) { $env:FRONTEND_PATH } else { '../frontend' }
 function Step($t) { Write-Host "`n==> $t" -ForegroundColor Yellow }
 function Run { & $args[0] $args[1..($args.Count - 1)]; if ($LASTEXITCODE -ne 0) { throw "Échec ($LASTEXITCODE) : $($args -join ' ')" } }
 function Dc { Run docker compose -f $File @args }
@@ -22,6 +22,20 @@ function Pull($dir) {
   git -C $dir diff --quiet $before HEAD -- package.json package-lock.json
   return ($LASTEXITCODE -ne 0)
 }
+# Les trois dépôts doivent être sur la MÊME branche qu'infra (sinon un vieux back tourne sur une base à jour).
+# Renvoie l'ancien commit si on a basculé (pour comparer les dépendances), sinon $null.
+function Align($dir, $branch) {
+  $cur = git -C $dir rev-parse --abbrev-ref HEAD
+  if ($cur -eq $branch) { return $null }
+  Write-Host "$dir est sur « $cur », infra sur « $branch » : bascule sur « $branch »."
+  git -C $dir diff --quiet; $d1 = $LASTEXITCODE; git -C $dir diff --cached --quiet
+  if ($d1 -ne 0 -or $LASTEXITCODE -ne 0) { throw "$dir a des modifications locales : committez-les ou mettez-les de côté (git stash), puis relancez." }
+  $old = git -C $dir rev-parse HEAD
+  git -C $dir fetch origin | Out-Host; git -C $dir switch $branch | Out-Host
+  if ($LASTEXITCODE -ne 0) { throw "$dir : impossible de passer sur la branche $branch." }
+  return $old
+}
+function DepsChanged($dir, $from) { git -C $dir diff --quiet $from HEAD -- package.json package-lock.json; return ($LASTEXITCODE -ne 0) }
 $npmBack = $false; $npmFront = $false
 if (-not $NoPull) {
   Step 'Récupération du code (git pull)'
@@ -29,7 +43,8 @@ if (-not $NoPull) {
     $before = git rev-parse HEAD; Pull . | Out-Null
     if ($before -ne (git rev-parse HEAD)) { Write-Host 'infra mis à jour : relance du script'; $env:INFRA_PULLED = '1'; & $PSCommandPath -Mode $Mode; exit $LASTEXITCODE }
   }
-  $npmBack = Pull $Back; $npmFront = Pull $Front
+  $branch = git rev-parse --abbrev-ref HEAD; $b0 = Align $Back $branch; $f0 = Align $Front $branch
+  $npmBack = (Pull $Back) -or ($b0 -and (DepsChanged $Back $b0)); $npmFront = (Pull $Front) -or ($f0 -and (DepsChanged $Front $f0))
 }
 $env:INFRA_PULLED = $null
 

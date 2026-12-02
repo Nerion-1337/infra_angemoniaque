@@ -15,9 +15,16 @@ step() { printf '\n\033[1;33m==> %s\033[0m\n' "$*"; }
 
 # Récupère un dépôt ; affiche « oui » si package.json / package-lock.json ont changé.
 pull() {
-  local dir=$1 before; before="$(git -C "$dir" rev-parse HEAD)"
+  local dir=$1 before="${2:-$(git -C "$1" rev-parse HEAD)}"   # 2e argument : commit de départ (avant un changement de branche)
   if ! git -C "$dir" pull --ff-only >&2; then echo "$dir : pull impossible (modifications locales ou branches divergées) — à régler à la main." >&2; exit 1; fi
   git -C "$dir" diff --quiet "$before" HEAD -- package.json package-lock.json && echo non || echo oui
+}
+# Les trois dépôts doivent être sur la MÊME branche qu'infra (sinon un vieux back tourne sur une base à jour).
+align() {
+  local dir=$1 cur; cur="$(git -C "$dir" rev-parse --abbrev-ref HEAD)"; [ "$cur" = "$BRANCH" ] && return 0
+  echo "$dir est sur « $cur », infra sur « $BRANCH » : bascule sur « $BRANCH »." >&2
+  git -C "$dir" diff --quiet && git -C "$dir" diff --cached --quiet || { echo "$dir a des modifications locales : committez-les ou mettez-les de côté (git stash), puis relancez." >&2; exit 1; }
+  git -C "$dir" fetch origin >&2 && git -C "$dir" switch "$BRANCH" >&2
 }
 NPM_BACK=non NPM_FRONT=non
 if [ "$PULL" = yes ]; then
@@ -26,7 +33,9 @@ if [ "$PULL" = yes ]; then
     before="$(git rev-parse HEAD)"; pull . >/dev/null
     [ "$before" = "$(git rev-parse HEAD)" ] || { echo "infra mis à jour : relance du script"; INFRA_PULLED=1 exec "$0" "$@"; }
   fi
-  NPM_BACK="$(pull "$BACK")"; NPM_FRONT="$(pull "$FRONT")"
+  BRANCH="$(git rev-parse --abbrev-ref HEAD)"; b0="$(git -C "$BACK" rev-parse HEAD)"; f0="$(git -C "$FRONT" rev-parse HEAD)"
+  align "$BACK"; align "$FRONT"
+  NPM_BACK="$(pull "$BACK" "$b0")"; NPM_FRONT="$(pull "$FRONT" "$f0")"
 fi
 
 step "Base de données : migrations manquantes"

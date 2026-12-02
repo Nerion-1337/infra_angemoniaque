@@ -24,6 +24,8 @@ Une commande pour installer le projet en local, une pour tout mettre à jour apr
 - Jamais de `down -v` ni d'écrasement de `.env` : relançables sans risque.
 
 ## Gotchas
+- backend / frontend doivent être sur la MÊME branche qu'infra : install et update basculent (`git switch`, refus si modifications locales) et réinstallent les dépendances si package.json diffère. Vu le 2026-12-02 : back resté sur main (table character_mounts supprimée par la 43) sur une base à jour → 500 à la création de personnage.
+- Chemins PowerShell en `../backend` (accepté par Windows, et testable sous Linux).
 - UN SEUL migrateur à la fois : `up -d` démarre aussi le service migrator ; installer = `build`, `up -d postgres redis`, `run --rm migrator`, PUIS `up -d` (sinon deux migrateurs rejouent le même fichier : doublon dans schema_migrations, vu le 2026-12-02). `migrate.sh` enregistre avec ON CONFLICT DO NOTHING en filet.
 - Windows : PowerShell ne lance pas un `.sh` → `install.ps1` / `update.ps1`, mêmes étapes. Enregistrés en UTF-8 avec BOM + CRLF (sinon Windows PowerShell 5.1 lit les accents de travers) ; `.env` écrit en UTF-8 SANS BOM (lu par Docker).
 - `.ps1` : `$ErrorActionPreference='Continue'` (en 5.1, 'Stop' fait échouer un programme qui écrit sur stderr) ; échecs testés via `$LASTEXITCODE` puis `throw`. Pas de guillemets doubles dans les arguments passés à docker (5.1 les retire).

@@ -30,7 +30,15 @@ BACK="${BACKEND_PATH:-../backend}" FRONT="${FRONTEND_PATH:-../frontend}"
 ORIGIN="$(git remote get-url origin 2>/dev/null || true)" BRANCH="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo main)"
 for pair in "$BACK:backend" "$FRONT:frontend"; do
   dir="${pair%%:*}" name="${pair##*:}"
-  if [ -d "$dir" ]; then echo "$dir : présent"; continue; fi
+  if [ -d "$dir" ]; then
+    cur="$(git -C "$dir" rev-parse --abbrev-ref HEAD)"
+    if [ "$cur" != "$BRANCH" ]; then
+      echo "$dir est sur « $cur », infra sur « $BRANCH » : bascule."
+      { git -C "$dir" diff --quiet && git -C "$dir" diff --cached --quiet; } || { echo "$dir a des modifications locales : committez-les ou git stash, puis relancez."; exit 1; }
+      git -C "$dir" fetch origin && git -C "$dir" switch "$BRANCH" && git -C "$dir" pull --ff-only
+    else echo "$dir : présent ($cur)"; fi
+    continue
+  fi
   [ -n "$ORIGIN" ] || { echo "$dir manquant et pas de remote git pour le deviner : clonez-le à côté d'infra."; exit 1; }
   url="${ORIGIN/infra_/${name}_}"
   echo "Clonage de $url ($BRANCH) dans $dir"

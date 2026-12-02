@@ -21,8 +21,17 @@ docker info *> $null; if ($LASTEXITCODE -ne 0) { throw 'Docker ne répond pas : 
 Step 'Dépôts backend et frontend'
 $origin = (git remote get-url origin 2>$null); $branch = (git rev-parse --abbrev-ref HEAD 2>$null); if (-not $branch) { $branch = 'main' }
 foreach ($name in 'backend', 'frontend') {
-  $dir = if ($name -eq 'backend' -and $env:BACKEND_PATH) { $env:BACKEND_PATH } elseif ($name -eq 'frontend' -and $env:FRONTEND_PATH) { $env:FRONTEND_PATH } else { "..\$name" }
-  if (Test-Path $dir) { Write-Host "$dir : présent"; continue }
+  $dir = if ($name -eq 'backend' -and $env:BACKEND_PATH) { $env:BACKEND_PATH } elseif ($name -eq 'frontend' -and $env:FRONTEND_PATH) { $env:FRONTEND_PATH } else { "../$name" }
+  if (Test-Path $dir) {   # même branche qu'infra, sinon un vieux back tournerait sur une base à jour
+    $cur = git -C $dir rev-parse --abbrev-ref HEAD
+    if ($cur -ne $branch) {
+      Write-Host "$dir est sur « $cur », infra sur « $branch » : bascule."
+      git -C $dir diff --quiet; $d1 = $LASTEXITCODE; git -C $dir diff --cached --quiet
+      if ($d1 -ne 0 -or $LASTEXITCODE -ne 0) { throw "$dir a des modifications locales : committez-les ou git stash, puis relancez." }
+      git -C $dir fetch origin | Out-Host; Run git -C $dir switch $branch; Run git -C $dir pull --ff-only
+    } else { Write-Host "$dir : présent ($cur)" }
+    continue
+  }
   if (-not $origin) { throw "$dir manquant et pas de remote git pour le deviner : clonez-le à côté d'infra." }
   $u = $origin -replace 'infra_', "${name}_"
   Write-Host "Clonage de $u ($branch) dans $dir"
