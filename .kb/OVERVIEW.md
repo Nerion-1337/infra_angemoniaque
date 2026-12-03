@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (35)
+## Features (36)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -38,6 +38,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **race-color-schema** [done] (.kb/cards/race-color-schema.md) Migration 58 : couleur de chaque race — Donner à chaque race sa couleur (réglée dans l'admin, appliquée partout en jeu). — files: db/58_couleur_races.sql
 - **races-clock-schema** [done] (.kb/cards/races-clock-schema.md) Migrations 17-18 : apparition, limites et équipement de départ par race, horloge du monde, trigger de création aligné — Migrations 17 et 18 : réglages des races (zone d'apparition, limites, équipement de départ), horloge du monde persistante, et trigger de création de personnage aligné sur ces réglages avec exemption d — files: db/17_races_apparition_horloge.sql, db/18_depart_par_race.sql
 - **rank-up-schema** [done] (.kb/cards/rank-up-schema.md) Migrations 21 et 24 : passage de rang (deux voies), rang temporaire, réapparition des monstres — Migration 21 : conditions de passage par rang et rang temporaire en cours. — files: db/21_passage_de_rang.sql, db/24_rangs_respawn.sql
+- **rarities-config-schema** [done] (.kb/cards/rarities-config-schema.md) Migration 59 : raretés réglables (game_config.rarities), CHECK retirés — Rendre les raretés réglables depuis l'admin. — files: db/59_raretes_reglables.sql
 - **rarity-keys-schema** [done] (.kb/cards/rarity-keys-schema.md) Migration 57 : rareté des objets ramenée aux clés — Les objets d'origine (02_extra) portaient le libellé de rareté (« Rare », « Épique ») au lieu de la clé : filtre de rareté et pastille faux. — files: db/57_rarete_cles.sql
 - **recipes-shop-schema** [done] (.kb/cards/recipes-shop-schema.md) Migration 19 : boutique par race et recettes de parchemins — Migration 19 : boutique de l'hôtel de ville par race (objets, sorts) et table des recettes de parchemins. — files: db/19_boutique_parchemins.sql
 - **repair-races-forum-schema** [done] (.kb/cards/repair-races-forum-schema.md) Migration 54 : réparation en combinaisons, races (création / évolution), forum invisible aux autres races — Réparation au choix, accès aux races par évolution, catégories de forum invisibles. — files: db/54_reparation_choix_races_forum.sql
@@ -71,12 +72,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - `db/15_types_de_case.sql`
 - `db/16_familles_divines.sql`
 - `db/17_races_apparition_horloge.sql`
-- `db/18_depart_par_race.sql`
-- `db/19_boutique_parchemins.sql`
-- `db/20_moteur_sorts.sql`
-- `db/21_passage_de_rang.sql`
-- `db/22_batiments.sql`
-- `db/23_gisements.sql`
-- `db/24_rangs_respawn.sql`
-- `db/25_monstres_montures.sql`
-- … 41 autres fichiers (utiliser `kb search`)
+- … 50 autres fichiers (utiliser `kb search`)
