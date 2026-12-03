@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (34)
+## Features (35)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -35,6 +35,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **market-scrolls-schema** [done] (.kb/cards/market-scrolls-schema.md) Migration 52 : annonces de ressources au marché, sorts de la boutique convertis en parchemins — Un sort ne se vend plus : le marché accepte objets et ressources, la boutique vend des parchemins de sort. — files: db/52_marche_parchemins_de_sort.sql
 - **monster-mounts-schema** [done] (.kb/cards/monster-mounts-schema.md) Migration 25 : monstres servant de monture (projection mounts, trigger sync_mount) — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 25 : fusion monstres / montures. — files: db/35_xp_reapparition.sql, db/25_monstres_montures.sql
 - **mount-call-schema** [done] (.kb/cards/mount-call-schema.md) Migration 29 : montures invocables à pied, équipement des montures — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 29 : identifiant des montures possédées, lien invocation → monture / type de monstre, équipemen — files: db/29_montures_invocables.sql
+- **race-color-schema** [done] (.kb/cards/race-color-schema.md) Migration 58 : couleur de chaque race — Donner à chaque race sa couleur (réglée dans l'admin, appliquée partout en jeu). — files: db/58_couleur_races.sql
 - **races-clock-schema** [done] (.kb/cards/races-clock-schema.md) Migrations 17-18 : apparition, limites et équipement de départ par race, horloge du monde, trigger de création aligné — Migrations 17 et 18 : réglages des races (zone d'apparition, limites, équipement de départ), horloge du monde persistante, et trigger de création de personnage aligné sur ces réglages avec exemption d — files: db/17_races_apparition_horloge.sql, db/18_depart_par_race.sql
 - **rank-up-schema** [done] (.kb/cards/rank-up-schema.md) Migrations 21 et 24 : passage de rang (deux voies), rang temporaire, réapparition des monstres — Migration 21 : conditions de passage par rang et rang temporaire en cours. — files: db/21_passage_de_rang.sql, db/24_rangs_respawn.sql
 - **rarity-keys-schema** [done] (.kb/cards/rarity-keys-schema.md) Migration 57 : rareté des objets ramenée aux clés — Les objets d'origine (02_extra) portaient le libellé de rareté (« Rare », « Épique ») au lieu de la clé : filtre de rareté et pastille faux. — files: db/57_rarete_cles.sql
@@ -78,10 +79,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - `db/23_gisements.sql`
 - `db/24_rangs_respawn.sql`
 - `db/25_monstres_montures.sql`
-- `db/26_objets_caracteristiques.sql`
-- `db/27_invocations_liens.sql`
-- `db/28_activation_batiments.sql`
-- `db/29_montures_invocables.sql`
-- `db/30_secteurs_ressources.sql`
-- `db/31_conditions_recolte.sql`
-- … 34 autres fichiers (utiliser `kb search`)
+- … 41 autres fichiers (utiliser `kb search`)
