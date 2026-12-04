@@ -7,6 +7,7 @@ files:
   - db/61_structures_sorts_portee.sql
   - db/62_verrou_equipement.sql
   - db/63_sorts_v2.sql
+  - db/64_zones_presence.sql
 symbols:
   - 
 tests:
@@ -16,6 +17,7 @@ tests:
 Schéma du lot du 2026-12-04 (idempotent).
 
 ## Business rules
+- Migration 64 : spell_dots unique par (cible, sort) quand le sort est connu (doublons supprimés : la plus longue gardée) ; table zone_presence (structure, cible) pour l'effet d'entrée dans une zone.
 - Migration 63 : spells/items cap_mode, cap_value, conditions ; characters.pact_cap ; spell_dots.heal_per_h (montants ≥ 0) ; races.allies ; recipes.races, min_rank ; entity_spells.affects ∈ {scope, others} (« all » → scope) ; buildings.scope + race_guild ; sorts historiques et effets v1 convertis ; type de monstre « Golem d’Éther » ; items.quantity_max > 0 → plafond « nombre ».
 - Migration 62 : summon_items.equipped_at (verrou d'équipement des invocations ; délais dans game_config equip_lock_h / summon_equip_lock_h, défaut 12 h).
 - buildings : magic_armor, rarity (CHECK des 5 raretés), scope (race|self|guild|all), scope_choices TEXT[] (⊂ ces valeurs), portal_to (→ buildings, SET NULL).
