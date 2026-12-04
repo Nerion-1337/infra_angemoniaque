@@ -11,6 +11,8 @@ files:
   - db/65_usines_stock.sql
   - db/66_boucliers_avatars.sql
   - db/67_modes_attaque.sql
+  - db/68_coffre_guilde.sql
+  - db/69_droits_forum_guilde.sql
 symbols:
   - 
 tests:
@@ -20,6 +22,8 @@ tests:
 Schéma du lot du 2026-12-04 (idempotent).
 
 ## Business rules
+- (68) Coffre de la capitale de guilde distinct : `characters.guild_chest_size` (10), `guild_chest_gold` (≥ 0), `guild_chest_resources` ; `character_items.chest_kind` ('race' | 'guild', défaut 'race', sens seulement si `in_chest`) ; `market_listings.guild_id` (NULL = toute la race ; FK guilds, ON DELETE CASCADE).
+- (69) Droits du forum de guilde : clés `create_categories` et `set_rights` ajoutées aux `guild_ranks.permissions` existants, copiées de `create_topics` (idempotente : seulement les rangs sans `create_categories`).
 - Migration 66 : table shields (cible, sort, énergie, max, régénération, échéance ; unique par cible et sort) ; races.default_portrait.
 - Migration 65 : buildings.storage_cap (≥ 0, hérité du type) et buildings.stock (JSONB, propre à la structure posée) : usines.
 - Migration 64 : spell_dots unique par (cible, sort) quand le sort est connu (doublons supprimés : la plus longue gardée) ; table zone_presence (structure, cible) pour l'effet d'entrée dans une zone.
