@@ -9,6 +9,7 @@ files:
   - db/63_sorts_v2.sql
   - db/64_zones_presence.sql
   - db/65_usines_stock.sql
+  - db/66_boucliers_avatars.sql
 symbols:
   - 
 tests:
@@ -18,6 +19,7 @@ tests:
 Schéma du lot du 2026-12-04 (idempotent).
 
 ## Business rules
+- Migration 66 : table shields (cible, sort, énergie, max, régénération, échéance ; unique par cible et sort) ; races.default_portrait.
 - Migration 65 : buildings.storage_cap (≥ 0, hérité du type) et buildings.stock (JSONB, propre à la structure posée) : usines.
 - Migration 64 : spell_dots unique par (cible, sort) quand le sort est connu (doublons supprimés : la plus longue gardée) ; table zone_presence (structure, cible) pour l'effet d'entrée dans une zone.
 - Migration 63 : spells/items cap_mode, cap_value, conditions ; characters.pact_cap ; spell_dots.heal_per_h (montants ≥ 0) ; races.allies ; recipes.races, min_rank ; entity_spells.affects ∈ {scope, others} (« all » → scope) ; buildings.scope + race_guild ; sorts historiques et effets v1 convertis ; type de monstre « Golem d’Éther » ; items.quantity_max > 0 → plafond « nombre ».
