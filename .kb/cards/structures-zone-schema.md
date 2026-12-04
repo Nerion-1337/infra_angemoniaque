@@ -5,6 +5,7 @@ status: done
 updated: 2026-12-04
 files:
   - db/61_structures_sorts_portee.sql
+  - db/62_verrou_equipement.sql
 symbols:
   - 
 tests:
@@ -14,6 +15,7 @@ tests:
 Schéma du lot du 2026-12-04 (idempotent).
 
 ## Business rules
+- Migration 62 : summon_items.equipped_at (verrou d'équipement des invocations ; délais dans game_config equip_lock_h / summon_equip_lock_h, défaut 12 h).
 - buildings : magic_armor, rarity (CHECK des 5 raretés), scope (race|self|guild|all), scope_choices TEXT[] (⊂ ces valeurs), portal_to (→ buildings, SET NULL).
 - entity_spells.affects (scope|others|all, défaut scope).
 - Bonus généraux (bonus_armor/magic_armor/see/range) convertis en sort « Aura : <nom> » (continu, touche tous, description de reprise) puis remis à 0 ; types d'abord ; structure posée qui suit son type : rien (elle hérite) ; aux bonus individuels : reçoit les sorts du type sauf l'aura du type, puis la sienne.
