@@ -10,6 +10,7 @@ files:
   - db/64_zones_presence.sql
   - db/65_usines_stock.sql
   - db/66_boucliers_avatars.sql
+  - db/67_modes_attaque.sql
 symbols:
   - 
 tests:
@@ -34,3 +35,4 @@ Schéma du lot du 2026-12-04 (idempotent).
 
 ## Tests
 Simulation manuelle de la conversion (type, structure qui suit, structure aux bonus individuels) sur la stack de test ; tests d'intégration back struct-zone et summon-gear.
+- 67 : `monsters.attack_modes` (corps à corps / distance / sort, deux sens ; {} = tout permis) ; `accounts.last_character_id`, `forum_topics.character_id`, `forum_posts.character_id` (personnage auteur, ON DELETE SET NULL).
