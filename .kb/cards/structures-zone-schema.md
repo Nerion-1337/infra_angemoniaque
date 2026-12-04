@@ -1,0 +1,26 @@
+---
+title: Migration 61 — structures (sorts liés, portée, armure magique, rareté, portails), coût en énergie des objets, équipement des invocations, objets au sol
+slug: structures-zone-schema
+status: done
+updated: 2026-12-04
+files:
+  - db/61_structures_sorts_portee.sql
+symbols:
+  - 
+tests:
+  - scripts/check-sql.sh
+---
+## Purpose
+Schéma du lot du 2026-12-04 (idempotent).
+
+## Business rules
+- buildings : magic_armor, rarity (CHECK des 5 raretés), scope (race|self|guild|all), scope_choices TEXT[] (⊂ ces valeurs), portal_to (→ buildings, SET NULL).
+- entity_spells.affects (scope|others|all, défaut scope).
+- Bonus généraux (bonus_armor/magic_armor/see/range) convertis en sort « Aura : <nom> » (continu, touche tous, description de reprise) puis remis à 0 ; types d'abord ; structure posée qui suit son type : rien (elle hérite) ; aux bonus individuels : reçoit les sorts du type sauf l'aura du type, puis la sienne.
+- items.energy_cost (0..1000, NULL = défaut) ; summon_items (summon_id, slot) PK ; index des objets au sol (positions.item_id).
+
+## Gotchas
+- Rejouer la migration ne recrée pas d'aura (les bonus sont déjà à 0).
+
+## Tests
+Simulation manuelle de la conversion (type, structure qui suit, structure aux bonus individuels) sur la stack de test ; tests d'intégration back struct-zone et summon-gear.

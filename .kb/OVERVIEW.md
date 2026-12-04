@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (37)
+## Features (38)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -49,6 +49,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **struct-types-schema** [done] (.kb/cards/struct-types-schema.md) Migration 50 : types de structures (héritage), apparence, or du coffre — Schéma des types de structures (réglages globaux suivis par les structures posées), de l'apparence et de l'or déposé au coffre. — files: db/50_types_structures_or_coffre.sql
 - **structure-icon-schema** [done] (.kb/cards/structure-icon-schema.md) Migration 60 : icône des structures — Icône d'une structure (admin Structures › Apparence), à côté de son design 3D (`model`, migration 50). — files: db/60_icones_structures.sql
 - **structures-gates-schema** [done] (.kb/cards/structures-gates-schema.md) Migration 48 : zones et réapparition des structures, portes des mondes, Royaume des Morts 150 × 150, pactes des demi-dieux, règles générales — Schéma du lot du 2026-11-28 : zones autour des structures (paix, sans construction), reconstruction des structures détruites, portes des mondes activables, Royaume des Morts agrandi avec sa porte cent — files: db/48_structures_portes.sql
+- **structures-zone-schema** [done] (.kb/cards/structures-zone-schema.md) Migration 61 — structures (sorts liés, portée, armure magique, rareté, portails), coût en énergie des objets, équipement des invocations, objets au sol — Schéma du lot du 2026-12-04 (idempotent). — files: db/61_structures_sorts_portee.sql
 - **summon-reserve-schema** [done] (.kb/cards/summon-reserve-schema.md) Migration 56 : invocations en réserve, sorts individuels, règle map_players — Garder une invocation rappelée et lui donner des sorts propres ; règle des joueurs visibles sur la carte. — files: db/56_invocations_reserve.sql
 - **summon-ride-schema** [done] (.kb/cards/summon-ride-schema.md) Migration 43 : fin des montures, monte des invocations, délais de relance ; migrateur sur volume neuf — Supprime tout ce qui touchait aux montures (décision de l'humain du 2026-11-26) et ajoute la monte d'une invocation et les délais de relance des sorts. — files: db/43_invocations_montees.sql, scripts/migrate.sh
 - **tile-types-schema** [done] (.kb/cards/tile-types-schema.md) Table tile_types (migration 15) : types de case par monde — Table `tile_types` (migration 15) : un type de case par (monde, kind) avec nom, description, coût d'énergie et sort passif, éditée par la section admin « Cases ». — files: db/15_types_de_case.sql
@@ -56,13 +57,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- `db/01_init.sql`
-- `db/02_extra.sql`
-- `db/03_features.sql`
-- `db/04_guild_order.sql`
-- `db/05_rank_order.sql`
-- `db/06_default_rank.sql`
-- `db/07_forum_perms.sql`
-- `db/08_world.sql`
-- `db/09_world2.sql`
-- … 59 autres fichiers (utiliser `kb search`)
+- … 69 autres fichiers (utiliser `kb search`)
