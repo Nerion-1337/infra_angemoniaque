@@ -1,0 +1,23 @@
+{
+  "0": "services",
+  "1": "services",
+  "2": "backend",
+  "3": "services",
+  "4": "postgres",
+  "5": "backend",
+  "6": "with",
+  "7": "migrator",
+  "8": "postgres",
+  "9": "migrator",
+  "10": "postgres",
+  "11": "backend",
+  "12": "update.ps1",
+  "13": "AGENTS.md — ia_agent / infra",
+  "14": "angemoniaque-infra — DEV et PROD indépendants (aucun Node sur l'hôte)",
+  "15": "migrate.sh",
+  "16": "update.sh script",
+  "17": "install.ps1",
+  "18": "install.sh script",
+  "19": "check-sql.sh",
+  "20": "backup-db.sh"
+}
