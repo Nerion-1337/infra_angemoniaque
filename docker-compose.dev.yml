@@ -29,7 +29,7 @@ services:
     image: angemoniaque-backend:dev
     build: { context: "${BACKEND_PATH:-../backend}", target: dev }
     env_file: .env
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}" }
     volumes: ["${BACKEND_PATH:-../backend}:/app", "backend_modules_dev:/app/node_modules"]
     ports: ["3001:3000"]
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }

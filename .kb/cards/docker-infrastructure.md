@@ -2,7 +2,7 @@
 title: Docker orchestration: dev/prod stacks, Nginx proxy, Postgres migrations
 slug: docker-infrastructure
 status: done
-updated: 2026-11-26
+updated: 2026-12-05
 files:
   - docker-compose.yml
   - docker-compose.dev.yml
@@ -48,6 +48,7 @@ migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitation et Ma
 - Nginx : `/api/` → backend:3000 avec le préfixe RETIRÉ et l'en-tête WebSocket ; `/` → frontend (fichiers statiques en prod, Vite HMR en dev).
 - `node_modules` uniquement dans des volumes nommés : l'hôte ne voit jamais les dépendances.
 - Migrations `db/*.sql` en ordre lexicographique : jouées par l'entrypoint Postgres sur volume NEUF, rattrapées par le service `migrator` sur volume existant (un nouveau fichier n'exige pas de `dev-reset`).
+- `.env` est dans `.gitignore` (2026-12-05) et ne doit plus être suivi. Le back reçoit `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` explicitement (`${VAR:-}`) dans les trois compose : environnement du shell d'abord, sinon `.env`, sinon vide (connexion simulée en dev, coupée en prod).
 - Secrets (`JWT_SECRET`, identifiants Postgres et PgAdmin) dans `.env` (hors Git) ; `.env.example` = valeurs de dev ; la prod doit en avoir d'autres.
 - Ce dépôt ne modifie jamais `../front` ni `../back` : un besoin côté application est signalé, pas codé ici.
 - Le Makefile est le point d'entrée unique (`dev-up`, `prod-up`, `dev-migrate`, `test-*`…).

@@ -28,7 +28,7 @@ services:
     build: { context: "${BACKEND_PATH:-../backend}" }
     env_file: .env
     # GOOGLE_MOCK=0 : jamais de connexion Google simulée en production (sans clés Google, le bouton est désactivé).
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}" }
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
     container_name: ange-prod-frontend
