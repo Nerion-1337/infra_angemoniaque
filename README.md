@@ -14,7 +14,7 @@ Ils peuvent tourner en même temps sans s'écraser. Commandes : voir Makefile.
 - Les deux se relancent sans risque : ni `.env` ni la base ne sont effacés.
 
 ## Connexion avec Google
-Variables à ajouter dans `.env` (lu par le back) :
+Variables d'environnement `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET` : dans le fichier `.env` d'infra ou dans l'environnement du shell qui lance `docker compose` (le shell l'emporte) ; les trois fichiers compose les transmettent explicitement au back. Aussi :
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` : console Google Cloud > API et services > Identifiants > « ID client OAuth » (type application Web).
 - `PUBLIC_URL` : adresse publique du site sans `/` final (ex. `https://jeu.exemple.fr`).
 - Dans la console Google, URI de redirection autorisée : `${PUBLIC_URL}/api/auth/google/callback` (en dev : `http://localhost:8080/api/auth/google/callback`).
