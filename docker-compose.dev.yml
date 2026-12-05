@@ -49,11 +49,13 @@ services:
   ngrok:
     # Tunnel public vers le jeu (webhooks Stripe de TEST) : `docker compose -f docker-compose.dev.yml --profile ngrok up -d ngrok`.
     # Jeton : variable NGROK_AUTH_TOKEN (shell ou .env). Adresse publique : http://127.0.0.1:4040 (inspecteur) ou `logs ngrok`.
+    # NGROK_DOMAIN (facultatif) : domaine statique gratuit du compte ngrok (dashboard › Domains) → adresse fixe ; vide = adresse aléatoire.
     container_name: ange-dev-ngrok
     image: ngrok/ngrok:3
     profiles: ["ngrok"]
-    command: ["http", "nginx:80", "--log", "stdout"]
-    environment: { NGROK_AUTHTOKEN: "${NGROK_AUTH_TOKEN:-}" }
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["exec /entrypoint.sh http nginx:80 --log stdout $${NGROK_DOMAIN:+--url=https://$$NGROK_DOMAIN}"]   # entrypoint de l'image : jeton + inspecteur sur 0.0.0.0:4040
+    environment: { NGROK_AUTHTOKEN: "${NGROK_AUTH_TOKEN:-}", NGROK_DOMAIN: "${NGROK_DOMAIN:-}" }
     ports: ["127.0.0.1:4040:4040"]
     depends_on: [nginx]
   pgadmin:
