@@ -11,7 +11,7 @@ services:
   backend:
     build: ${BACKEND_PATH:-../backend}
     env_file: .env
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}" }
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
     build: ${FRONTEND_PATH:-../frontend}

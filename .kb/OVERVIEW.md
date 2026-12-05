@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (38)
+## Features (39)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -35,6 +35,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **market-scrolls-schema** [done] (.kb/cards/market-scrolls-schema.md) Migration 52 : annonces de ressources au marché, sorts de la boutique convertis en parchemins — Un sort ne se vend plus : le marché accepte objets et ressources, la boutique vend des parchemins de sort. — files: db/52_marche_parchemins_de_sort.sql
 - **monster-mounts-schema** [done] (.kb/cards/monster-mounts-schema.md) Migration 25 : monstres servant de monture (projection mounts, trigger sync_mount) — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 25 : fusion monstres / montures. — files: db/35_xp_reapparition.sql, db/25_monstres_montures.sql
 - **mount-call-schema** [done] (.kb/cards/mount-call-schema.md) Migration 29 : montures invocables à pied, équipement des montures — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 29 : identifiant des montures possédées, lien invocation → monture / type de monstre, équipemen — files: db/29_montures_invocables.sql
+- **payments-schema** [done] (.kb/cards/payments-schema.md) Migrations 71-72 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs — Schéma des options payantes et des apparences 3D ; premiers articles de la boutique. — files: db/71_paiements.sql, db/72_boutique_images.sql
 - **race-color-schema** [done] (.kb/cards/race-color-schema.md) Migration 58 : couleur de chaque race — Donner à chaque race sa couleur (réglée dans l'admin, appliquée partout en jeu). — files: db/58_couleur_races.sql
 - **races-clock-schema** [done] (.kb/cards/races-clock-schema.md) Migrations 17-18 : apparition, limites et équipement de départ par race, horloge du monde, trigger de création aligné — Migrations 17 et 18 : réglages des races (zone d'apparition, limites, équipement de départ), horloge du monde persistante, et trigger de création de personnage aligné sur ces réglages avec exemption d — files: db/17_races_apparition_horloge.sql, db/18_depart_par_race.sql
 - **rank-up-schema** [done] (.kb/cards/rank-up-schema.md) Migrations 21 et 24 : passage de rang (deux voies), rang temporaire, réapparition des monstres — Migration 21 : conditions de passage par rang et rang temporaire en cours. — files: db/21_passage_de_rang.sql, db/24_rangs_respawn.sql
@@ -57,4 +58,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 78 autres fichiers (utiliser `kb search`)
+- … 80 autres fichiers (utiliser `kb search`)

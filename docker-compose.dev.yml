@@ -29,7 +29,7 @@ services:
     image: angemoniaque-backend:dev
     build: { context: "${BACKEND_PATH:-../backend}", target: dev }
     env_file: .env
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}" }
     volumes: ["${BACKEND_PATH:-../backend}:/app", "backend_modules_dev:/app/node_modules"]
     ports: ["3001:3000"]
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
@@ -46,6 +46,16 @@ services:
     ports: ["8080:80"]
     volumes: [./nginx/nginx.dev.conf:/etc/nginx/conf.d/default.conf:ro]
     depends_on: [backend, frontend]
+  ngrok:
+    # Tunnel public vers le jeu (webhooks Stripe de TEST) : `docker compose -f docker-compose.dev.yml --profile ngrok up -d ngrok`.
+    # Jeton : variable NGROK_AUTH_TOKEN (shell ou .env). Adresse publique : http://127.0.0.1:4040 (inspecteur) ou `logs ngrok`.
+    container_name: ange-dev-ngrok
+    image: ngrok/ngrok:3
+    profiles: ["ngrok"]
+    command: ["http", "nginx:80", "--log", "stdout"]
+    environment: { NGROK_AUTHTOKEN: "${NGROK_AUTH_TOKEN:-}" }
+    ports: ["127.0.0.1:4040:4040"]
+    depends_on: [nginx]
   pgadmin:
     container_name: ange-dev-pgadmin
     image: dpage/pgadmin4

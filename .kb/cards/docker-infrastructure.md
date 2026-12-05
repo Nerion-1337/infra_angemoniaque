@@ -48,6 +48,7 @@ migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitation et Ma
 - Nginx : `/api/` → backend:3000 avec le préfixe RETIRÉ et l'en-tête WebSocket ; `/` → frontend (fichiers statiques en prod, Vite HMR en dev).
 - `node_modules` uniquement dans des volumes nommés : l'hôte ne voit jamais les dépendances.
 - Migrations `db/*.sql` en ordre lexicographique : jouées par l'entrypoint Postgres sur volume NEUF, rattrapées par le service `migrator` sur volume existant (un nouveau fichier n'exige pas de `dev-reset`).
+- Stripe (migration 71) : `ID_STRIPE`, `KEY_STRIPE`, `STRIPE_ENDPOINT_SECRET` transmis au back comme les variables Google (`${VAR:-}`, shell puis `.env`). Dev : service `ngrok` (profil `ngrok`, image ngrok/ngrok:3, `NGROK_AUTHTOKEN` ← `NGROK_AUTH_TOKEN`, tunnel vers nginx:80, inspecteur sur 127.0.0.1:4040) pour recevoir les webhooks de test.
 - `.env` est dans `.gitignore` (2026-12-05) et ne doit plus être suivi. Le back reçoit `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` explicitement (`${VAR:-}`) dans les trois compose : environnement du shell d'abord, sinon `.env`, sinon vide (connexion simulée en dev, coupée en prod).
 - Secrets (`JWT_SECRET`, identifiants Postgres et PgAdmin) dans `.env` (hors Git) ; `.env.example` = valeurs de dev ; la prod doit en avoir d'autres.
 - Ce dépôt ne modifie jamais `../front` ni `../back` : un besoin côté application est signalé, pas codé ici.
