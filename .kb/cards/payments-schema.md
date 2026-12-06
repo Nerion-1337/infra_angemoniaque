@@ -1,11 +1,12 @@
 ---
-title: Migrations 71-72 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs
+title: Migrations 71-73 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs
 slug: payments-schema
 status: done
-updated: 2026-12-05
+updated: 2026-12-06
 files:
   - db/71_paiements.sql
   - db/72_boutique_images.sql
+  - db/73_boutique_mascottes.sql
 symbols:
   - 
 tests:
@@ -22,6 +23,7 @@ Schéma des options payantes et des apparences 3D ; premiers articles de la bout
 - `characters.look`, `characters.avatar_id`, `guilds.crest_id`, `races.look`, `specializations.look` (clés `^[a-z0-9_]{1,40}$`).
 - 71 efface UNE fois les avatars et logos téléversés (décision du 2026-12-05) ; `chk_char_limit` = max_per_account + extra_slots borné par max_characters, jamais sous la base.
 - 72 : 5 avatars (un par race + un toutes races, 1,99 / 1,49 €) et 5 blasons (4,99 €), WebP 256 px, idempotente par type + nom.
+- 73 : style mascotte (aura lumineuse, contour épais, ombrage) : 16 avatars, 4 par race (1,49 / 1,99 €), et 10 blasons (4,99 / 5,99 €), sort_order 20+, même format ; noms distincts du lot 72 (l'idempotence par nom ignorerait un doublon). Sources SVG générées par script (hors dépôt).
 
 ## Tests
 `scripts/check-sql.sh` ; back `test/integration/shop.test.ts`.
