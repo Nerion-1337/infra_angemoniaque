@@ -1,0 +1,23 @@
+---
+title: Migration 74 : IA des monstres (zones par type, point d'attache, menaces, réglages généraux)
+slug: monster-ai-schema
+status: done
+updated: 2026-12-07
+files:
+  - db/74_ia_monstres.sql
+symbols:
+  - 
+tests:
+  - scripts/check-sql.sh
+---
+## Purpose
+Schéma de l'IA des monstres, partie 1 (back card `monster-ai`).
+
+## Business rules
+- `monsters.ai_aggro|ai_combat|ai_flee` (cases 0–50) et `ai_flee_hp` (% 0–100), NULL = valeur générale ; `ai_home_x|ai_home_y` = point d'attache (NULL = case actuelle au prochain pas).
+- `monster_threats(monster_id, character_id, at)` : qui a attaqué quel monstre ; cascade à la suppression du monstre ou du personnage.
+- `game_config.monster_ai` inséré DÉSACTIVÉ (`enabled:false`, 10 s, aggro 3, combat 6, fuite 8, 20 %) ; `ON CONFLICT DO NOTHING` garde un réglage existant.
+- Idempotente (`IF NOT EXISTS`) ; commence par `SET search_path TO game_schema` (sans lui : « relation monsters does not exist »).
+
+## Tests
+Appliquée par le migrateur (dev et stack de test) ; couverte par `test/integration/monsterAi.test.ts` côté back.

@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (39)
+## Features (40)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -33,6 +33,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **item-stats-schema** [done] (.kb/cards/item-stats-schema.md) Migration 26 : bonus de caractéristiques des objets (trigger trg_item_bonus), armure magique de base — Migration 26 : bonus de caractéristiques des objets reportés sur la fiche du personnage, armure magique de base, bonus d'armure magique pour l'occupant d'un bâtiment. — files: db/37_puissance_distance.sql, db/36_portee_armes.sql, db/26_objets_caracteristiques.sql, db/32_equipement_carte.sql (+1)
 - **layers-combat-schema** [done] (.kb/cards/layers-combat-schema.md) Migration 46 : couche air des positions, arme à distance, XP de combat / entraînement, XP au coup des monstres — Schéma du lot du 2026-11-27 : deux entités par case (une au sol, une dans les airs), arme à distance, XP de combat et d entraînement par rang, XP au coup par type de monstre. — files: db/46_couches_portee_xp.sql, db/47_xp_defauts_structures.sql
 - **market-scrolls-schema** [done] (.kb/cards/market-scrolls-schema.md) Migration 52 : annonces de ressources au marché, sorts de la boutique convertis en parchemins — Un sort ne se vend plus : le marché accepte objets et ressources, la boutique vend des parchemins de sort. — files: db/52_marche_parchemins_de_sort.sql
+- **monster-ai-schema** [done] (.kb/cards/monster-ai-schema.md) Migration 74 : IA des monstres (zones par type, point d'attache, menaces, réglages généraux) — Schéma de l'IA des monstres, partie 1 (back card `monster-ai`). — files: db/74_ia_monstres.sql
 - **monster-mounts-schema** [done] (.kb/cards/monster-mounts-schema.md) Migration 25 : monstres servant de monture (projection mounts, trigger sync_mount) — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 25 : fusion monstres / montures. — files: db/35_xp_reapparition.sql, db/25_monstres_montures.sql
 - **mount-call-schema** [done] (.kb/cards/mount-call-schema.md) Migration 29 : montures invocables à pied, équipement des montures — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 29 : identifiant des montures possédées, lien invocation → monture / type de monstre, équipemen — files: db/29_montures_invocables.sql
 - **payments-schema** [done] (.kb/cards/payments-schema.md) Migrations 71-73 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs — Schéma des options payantes et des apparences 3D ; premiers articles de la boutique. — files: db/71_paiements.sql, db/72_boutique_images.sql, db/73_boutique_mascottes.sql
@@ -58,4 +59,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 80 autres fichiers (utiliser `kb search`)
+- … 81 autres fichiers (utiliser `kb search`)
