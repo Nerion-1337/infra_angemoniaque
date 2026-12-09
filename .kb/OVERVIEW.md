@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (41)
+## Features (42)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
@@ -55,9 +55,10 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **structures-zone-schema** [done] (.kb/cards/structures-zone-schema.md) Migration 61 — structures (sorts liés, portée, armure magique, rareté, portails), coût en énergie des objets, équipement des invocations, objets au sol — Schéma du lot du 2026-12-04 (idempotent). — files: db/61_structures_sorts_portee.sql, db/62_verrou_equipement.sql, db/63_sorts_v2.sql, db/64_zones_presence.sql (+5)
 - **summon-reserve-schema** [done] (.kb/cards/summon-reserve-schema.md) Migration 56 : invocations en réserve, sorts individuels, règle map_players — Garder une invocation rappelée et lui donner des sorts propres ; règle des joueurs visibles sur la carte. — files: db/56_invocations_reserve.sql
 - **summon-ride-schema** [done] (.kb/cards/summon-ride-schema.md) Migration 43 : fin des montures, monte des invocations, délais de relance ; migrateur sur volume neuf — Supprime tout ce qui touchait aux montures (décision de l'humain du 2026-11-26) et ajoute la monte d'une invocation et les délais de relance des sorts. — files: db/43_invocations_montees.sql, scripts/migrate.sh
+- **summon-xp-schema** [done] (.kb/cards/summon-xp-schema.md) Migration 80 : expérience des invocations — Schéma de l'expérience des invocations (back card `summon-xp`). — files: db/80_xp_monstres.sql
 - **tile-types-schema** [done] (.kb/cards/tile-types-schema.md) Table tile_types (migration 15) : types de case par monde — Table `tile_types` (migration 15) : un type de case par (monde, kind) avec nom, description, coût d'énergie et sort passif, éditée par la section admin « Cases ». — files: db/15_types_de_case.sql
 - **world-schema** [done] (.kb/cards/world-schema.md) World schema: maps, positions (entity placement), character resources JSONB — Socle du schéma PostgreSQL (`01_init.sql`, `02_extra.sql`) et migrations de fonctionnalités qui suivent (guildes, forum, monde v2, admin, bestiaire, rareté…), lus par le back ; leur ordre fait partie  — files: db/01_init.sql, db/02_extra.sql, db/08_world.sql
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 86 autres fichiers (utiliser `kb search`)
+- … 87 autres fichiers (utiliser `kb search`)
