@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (45)
+## Features (46)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **ai-mode-schema** [done] (.kb/cards/ai-mode-schema.md) Migration 85 : mode d'IA par monstre (règles ou apprise) — IA des monstres apprise par renforcement (back `ml/`, `src/game/monsterRl.ts`), choisie par monstre posé. — files: db/85_ia_apprise.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
@@ -38,6 +38,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **market-scrolls-schema** [done] (.kb/cards/market-scrolls-schema.md) Migration 52 : annonces de ressources au marché, sorts de la boutique convertis en parchemins — Un sort ne se vend plus : le marché accepte objets et ressources, la boutique vend des parchemins de sort. — files: db/52_marche_parchemins_de_sort.sql
 - **monster-ai-schema** [done] (.kb/cards/monster-ai-schema.md) Migrations 74-78 : IA des monstres (zones par type, point d'attache, menaces, réglages généraux) — Schéma de l'IA des monstres, partie 1 (back card `monster-ai`). — files: db/74_ia_monstres.sql, db/75_zones_monstres.sql, db/76_monstres_cases.sql, db/77_ia_par_monstre.sql (+1)
 - **monster-mounts-schema** [done] (.kb/cards/monster-mounts-schema.md) Migration 25 : monstres servant de monture (projection mounts, trigger sync_mount) — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 25 : fusion monstres / montures. — files: db/35_xp_reapparition.sql, db/25_monstres_montures.sql
+- **monster-spells-schema** [done] (.kb/cards/monster-spells-schema.md) Migration 86 : sorts des monstres (délais, bonus temporaires, Onde de choc, Second souffle) — Les monstres lancent leurs sorts actifs (back `src/game/monsterSpells.ts`). — files: db/86_sorts_monstres.sql
 - **mount-call-schema** [done] (.kb/cards/mount-call-schema.md) Migration 29 : montures invocables à pied, équipement des montures — **Historique : tables et triggers supprimés par la migration 43 (card `summon-ride-schema`).** Migration 29 : identifiant des montures possédées, lien invocation → monture / type de monstre, équipemen — files: db/29_montures_invocables.sql
 - **payments-schema** [done] (.kb/cards/payments-schema.md) Migrations 71-73 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs — Schéma des options payantes et des apparences 3D ; premiers articles de la boutique. — files: db/71_paiements.sql, db/72_boutique_images.sql, db/73_boutique_mascottes.sql
 - **race-color-schema** [done] (.kb/cards/race-color-schema.md) Migration 58 : couleur de chaque race — Donner à chaque race sa couleur (réglée dans l'admin, appliquée partout en jeu). — files: db/58_couleur_races.sql
@@ -64,4 +65,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 92 autres fichiers (utiliser `kb search`)
+- … 93 autres fichiers (utiliser `kb search`)
