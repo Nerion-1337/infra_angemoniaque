@@ -16,9 +16,10 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (46)
+## Features (47)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **ai-mode-schema** [done] (.kb/cards/ai-mode-schema.md) Migration 85 : mode d'IA par monstre (règles ou apprise) — IA des monstres apprise par renforcement (back `ml/`, `src/game/monsterRl.ts`), choisie par monstre posé. — files: db/85_ia_apprise.sql
+- **berserker-schema** [done] (.kb/cards/berserker-schema.md) Migration 87 : IA berserker (mode et activation automatique) — 2e modèle d'IA des monstres (back `monsterRl.ts`) : il voit aussi la vie, l'énergie et l'équipement des joueurs. — files: db/87_ia_berserker.sql
 - **bonus-radius-schema** [done] (.kb/cards/bonus-radius-schema.md) Migration 51 : rayon des bonus d'une structure — Permettre aux bonus d'une structure (armure, armure magique, vue, portée) de s'appliquer aux personnages autour d'elle, pas seulement à l'occupant de sa case. — files: db/51_rayon_bonus_structures.sql
 - **bug-reports-schema** [done] (.kb/cards/bug-reports-schema.md) Migration 55 : signalements de bug ; nginx à 10 Mo — Stockage des signalements de bug, de leurs images et du fil de messages. — files: db/55_signalements_bugs.sql, nginx/nginx.conf, nginx/nginx.dev.conf, update.sh (+1)
 - **building-activation-schema** [done] (.kb/cards/building-activation-schema.md) Migration 28 : conditions d activation des bâtiments — Migration 28 : conditions d'activation de la capacité d'un bâtiment. — files: db/28_activation_batiments.sql
@@ -65,4 +66,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 93 autres fichiers (utiliser `kb search`)
+- … 94 autres fichiers (utiliser `kb search`)
