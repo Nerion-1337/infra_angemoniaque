@@ -3,9 +3,11 @@
 |---|---|---|
 | Projet / conteneurs | angemoniaque-dev / ange-dev-* | angemoniaque-prod / ange-prod-* |
 | Jeu | http://localhost:8080 | http://localhost |
-| PgAdmin / Postgres | :5051 / :5433 | :5050 / interne |
+| PgAdmin / Postgres | 127.0.0.1:5051 / 127.0.0.1:5433 | 127.0.0.1:5050 / interne |
+| Portainer | — | 127.0.0.1:9000 |
 | Données | volume pgdata_dev | volume pgdata |
 Ils peuvent tourner en même temps sans s'écraser. Commandes : voir Makefile.
+PgAdmin, Portainer, Postgres et le back en direct n'écoutent que sur la machine (127.0.0.1) ; à distance : tunnel SSH, ex. `ssh -L 5050:127.0.0.1:5050 serveur` puis http://localhost:5050.
 
 ## Installer et mettre à jour (scripts tout-en-un, depuis `infra/`)
 - **Première installation** : `./install.sh` (DEV) ou `./install.sh prod`. Vérifie Docker, clone `backend` et `frontend` à côté d'infra s'ils manquent, crée `.env` (JWT_SECRET aléatoire ; relisez les mots de passe), construit, démarre, joue les migrations et attend que le jeu réponde.

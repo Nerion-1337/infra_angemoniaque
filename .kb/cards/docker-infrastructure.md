@@ -2,7 +2,7 @@
 title: Docker orchestration: dev/prod stacks, Nginx proxy, Postgres migrations
 slug: docker-infrastructure
 status: done
-updated: 2026-12-05
+updated: 2026-12-11
 files:
   - docker-compose.yml
   - docker-compose.dev.yml
@@ -44,6 +44,7 @@ Orchestration Docker du projet : environnements dev et prod indépendants (Postg
 migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitation et Makefile.
 
 ## Business rules
+- Outils d'administration jamais exposés : PgAdmin (5050 / 5051), Portainer (9000, socket Docker = root sur l'hôte), Postgres dev (5433) et back dev en direct (3001) n'écoutent que sur 127.0.0.1 ; à distance par tunnel SSH. Seul Nginx (80 / 8080) est public.
 - Dev (`angemoniaque-dev`, conteneurs `ange-dev-*`) et prod (`angemoniaque-prod`) tournent en parallèle : projets, ports et volumes distincts (dev : 8080 jeu, 5433 Postgres, 5051 PgAdmin ; prod : 80, 5050 PgAdmin, 9000 Portainer).
 - Nginx : `/api/` → backend:3000 avec le préfixe RETIRÉ et l'en-tête WebSocket ; `/` → frontend (fichiers statiques en prod, Vite HMR en dev).
 - `node_modules` uniquement dans des volumes nommés : l'hôte ne voit jamais les dépendances.

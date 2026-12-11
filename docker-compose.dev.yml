@@ -6,7 +6,7 @@ services:
     container_name: ange-dev-postgres
     image: postgres:16
     env_file: .env
-    ports: ["5433:5432"]
+    ports: ["127.0.0.1:5433:5432"]
     volumes: [pgdata_dev:/var/lib/postgresql/data, ./db:/docker-entrypoint-initdb.d:ro]
     healthcheck: { test: ["CMD-SHELL","pg_isready -U $${POSTGRES_USER}"], interval: 5s, retries: 10 }
   migrator:
@@ -31,7 +31,7 @@ services:
     env_file: .env
     environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}" }
     volumes: ["${BACKEND_PATH:-../backend}:/app", "backend_modules_dev:/app/node_modules"]
-    ports: ["3001:3000"]
+    ports: ["127.0.0.1:3001:3000"]   # local seulement : en direct (sans Nginx), X-Real-IP serait falsifiable (limites de débit)
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
     container_name: ange-dev-frontend
@@ -62,5 +62,5 @@ services:
     container_name: ange-dev-pgadmin
     image: dpage/pgadmin4
     env_file: .env
-    ports: ["5051:80"]
+    ports: ["127.0.0.1:5051:80"]
 volumes: { pgdata_dev: {}, backend_modules_dev: {}, frontend_modules_dev: {} }
