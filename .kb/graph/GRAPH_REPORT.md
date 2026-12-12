@@ -1,7 +1,7 @@
 # Graph Report - infra  (2026-12-12)
 
 ## Corpus Check
-- 102 files · ~29,294 words
+- 103 files · ~29,393 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .conf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `242c2d22`
+- Built from commit: `1d3f5543`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,16 +41,16 @@
 - backup-db.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `environment` - 9 edges
-2. `services` - 9 edges
+1. `services` - 9 edges
+2. `backend` - 9 edges
 3. `ngrok` - 9 edges
-4. `environment` - 9 edges
-5. `services` - 9 edges
-6. `backend` - 9 edges
-7. `services` - 8 edges
-8. `migrator` - 8 edges
-9. `environment` - 8 edges
-10. `migrator` - 8 edges
+4. `services` - 9 edges
+5. `environment` - 9 edges
+6. `environment` - 9 edges
+7. `migrator` - 8 edges
+8. `environment` - 8 edges
+9. `migrator` - 8 edges
+10. `services` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
