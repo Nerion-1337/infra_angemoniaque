@@ -4,6 +4,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: appleboy/ssh-action@v1
+      # Action figée sur un commit (v1.2.5) : une étiquette déplacée ne peut pas faire exécuter un autre code avec la clé SSH.
+      - uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
+        # Même chemin que le déploiement manuel : fichier de PRODUCTION (GOOGLE_MOCK=0, ports d'outils locaux), migrations rattrapées.
         with: { host: "${{ secrets.HOST }}", username: "${{ secrets.USER }}", key: "${{ secrets.SSH_KEY }}",
-                script: "cd /srv/angemoniaque/infra && git pull && docker compose pull && docker compose up -d --build" }
+                script: "cd /srv/angemoniaque/infra && ./update.sh prod" }

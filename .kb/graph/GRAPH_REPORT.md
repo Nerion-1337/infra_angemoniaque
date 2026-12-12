@@ -1,17 +1,17 @@
 # Graph Report - infra  (2026-12-12)
 
 ## Corpus Check
-- 102 files · ~29,262 words
+- 102 files · ~29,294 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .conf 2)
 
 ## Summary
-- 273 nodes · 281 edges · 23 communities (18 shown, 5 thin omitted)
+- 274 nodes · 282 edges · 23 communities (18 shown, 5 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `42e1e256`
+- Built from commit: `242c2d22`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -41,16 +41,16 @@
 - backup-db.sh
 
 ## God Nodes (most connected - your core abstractions)
-1. `services` - 9 edges
-2. `backend` - 9 edges
+1. `environment` - 9 edges
+2. `services` - 9 edges
 3. `ngrok` - 9 edges
-4. `services` - 9 edges
-5. `environment` - 9 edges
-6. `migrator` - 8 edges
-7. `environment` - 8 edges
+4. `environment` - 9 edges
+5. `services` - 9 edges
+6. `backend` - 9 edges
+7. `services` - 8 edges
 8. `migrator` - 8 edges
-9. `services` - 8 edges
-10. `environment` - 8 edges
+9. `environment` - 8 edges
+10. `migrator` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - None detected - all connections are within the same source files.
@@ -82,7 +82,7 @@ Nodes (17): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, jobs, validate, name,
 
 ### Community 5 - "environment"
 Cohesion: 0.12
-Nodes (16): build, depends_on, env_file, environment, postgres, redis, DATABASE_URL, GOOGLE_CLIENT_ID (+8 more)
+Nodes (17): build, depends_on, env_file, environment, postgres, redis, DATABASE_URL, GOOGLE_CLIENT_ID (+9 more)
 
 ### Community 6 - "with"
 Cohesion: 0.13
@@ -134,7 +134,7 @@ Nodes (4): update.sh script, align(), pull(), step()
 
 ## Knowledge Gaps
 - **2 isolated node(s):** `PGPASSWORD`, `PGPASSWORD`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 166 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 167 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **5 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
