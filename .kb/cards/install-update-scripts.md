@@ -2,7 +2,7 @@
 title: Scripts d'installation locale et de mise à jour (dev / prod)
 slug: install-update-scripts
 status: done
-updated: 2026-12-02
+updated: 2026-12-12
 files:
   - install.sh
   - update.sh
@@ -24,7 +24,7 @@ Une commande pour installer le projet en local, une pour tout mettre à jour apr
 - Jamais de `down -v` ni d'écrasement de `.env` : relançables sans risque.
 
 ## Gotchas
-- ADMIN_EMAIL : install demande l'email admin s'il manque dans `.env` (ajout en fin de fichier). Un compte déjà inscrit avec cet email devient admin à sa prochaine connexion s'il n'y a encore aucun admin.
+- Premier administrateur : install ne demande plus ADMIN_EMAIL ; à la fin il rappelle la commande (`make <mode>-admin EMAIL=…`, ou `docker compose … exec backend …makeAdmin…` sous Windows) à lancer après l'inscription dans le jeu (audit, faille 4).
 - backend / frontend doivent être sur la MÊME branche qu'infra : install et update basculent (`git switch`, refus si modifications locales) et réinstallent les dépendances si package.json diffère. Vu le 2026-12-02 : back resté sur main (table character_mounts supprimée par la 43) sur une base à jour → 500 à la création de personnage.
 - Chemins PowerShell en `../backend` (accepté par Windows, et testable sous Linux).
 - UN SEUL migrateur à la fois : `up -d` démarre aussi le service migrator ; installer = `build`, `up -d postgres redis`, `run --rm migrator`, PUIS `up -d` (sinon deux migrateurs rejouent le même fichier : doublon dans schema_migrations, vu le 2026-12-02). `migrate.sh` enregistre avec ON CONFLICT DO NOTHING en filet.

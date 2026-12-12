@@ -51,13 +51,7 @@ else
   cp .env.example .env
   secret="$(openssl rand -hex 32 2>/dev/null || head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
   sed -i.bak "s/^JWT_SECRET=.*/JWT_SECRET=$secret/" .env && rm -f .env.bak
-  echo ".env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, ADMIN_EMAIL, Google (README)."
-fi
-
-# Compte administrateur : demandé s'il n'est pas réglé (le compte inscrit avec cet email devient admin s'il n'y en a encore aucun).
-if ! grep -q '^ADMIN_EMAIL=' .env; then
-  read -r -p "Email du compte administrateur (celui avec lequel vous vous inscrivez ou êtes déjà inscrit) : " admin
-  [ -n "$admin" ] && printf '\nADMIN_EMAIL=%s\n' "$admin" >> .env && echo "ADMIN_EMAIL ajouté à .env."
+  echo ".env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, Google (README)."
 fi
 
 step "Construction et démarrage ($MODE)"
@@ -69,7 +63,8 @@ step "Construction et démarrage ($MODE)"
 
 step "Attente du jeu sur $URL"
 for _ in $(seq 1 60); do
-  if curl -fsS -o /dev/null "$URL" 2>/dev/null; then printf '\n\033[1;32mPrêt : %s\033[0m\n' "$URL"; "${DC[@]}" ps; exit 0; fi
+  if curl -fsS -o /dev/null "$URL" 2>/dev/null; then printf '\n\033[1;32mPrêt : %s\033[0m\n' "$URL"; "${DC[@]}" ps
+    echo "Premier administrateur : inscrivez-vous dans le jeu, puis : make $MODE-admin EMAIL=votre@email"; exit 0; fi
   sleep 3; printf '.'
 done
 echo; echo "Le jeu ne répond pas encore. Journaux : ${DC[*]} logs -f backend frontend"; exit 1

@@ -25,7 +25,7 @@ Sans ces deux clés, la connexion Google est **simulée** (email seulement, jama
 
 ## Sécurité (anti-spam, anti-robot, accès admin)
 - `JWT_SECRET` (dans `.env`, 16 caractères minimum, jamais une valeur d'exemple) : sans lui, le back prend un secret aléatoire (sessions perdues au redémarrage) au lieu d'un secret connu.
-- Compte admin : l'email `ADMIN_EMAIL` ne devient admin que s'il n'existe encore AUCUN administrateur (amorçage unique). Créez-le dès la mise en ligne.
+- Compte admin : aucun compte ne devient admin en s'inscrivant (l'email n'est pas vérifié). Inscrivez-vous dans le jeu, puis sur le serveur : `make dev-admin EMAIL=vous@exemple.fr` (ou `make prod-admin …` ; sans make : `docker compose -f docker-compose.prod.yml exec backend node dist/scripts/makeAdmin.js vous@exemple.fr`). Les autres rôles se donnent ensuite dans l'admin. `ADMIN_EMAIL` ne sert plus qu'à refuser la connexion Google simulée pour cet email.
 - Droits admin / modérateur relus en base à chaque requête (un compte rétrogradé perd l'accès immédiatement).
 - Code de l'interface admin : paquet séparé (`/assets-admin/` en prod, `/src/admin/` en dev) servi par Nginx seulement si le back valide le cookie admin (`auth_request` → `/auth/admin-asset`).
 - Limitation de débit (Redis) par IP (`X-Real-IP` posé par Nginx) et par compte : inscriptions, connexions (verrou de 15 min après 8 échecs sur un email), messages, forum. `RATE_LIMIT=0` la coupe (déconseillé).
