@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (47)
+## Features (48)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **ai-mode-schema** [done] (.kb/cards/ai-mode-schema.md) Migration 85 : mode d'IA par monstre (règles ou apprise) — IA des monstres apprise par renforcement (back `ml/`, `src/game/monsterRl.ts`), choisie par monstre posé. — files: db/85_ia_apprise.sql
 - **berserker-schema** [done] (.kb/cards/berserker-schema.md) Migration 87 : IA berserker (mode et activation automatique) — 2e modèle d'IA des monstres (back `monsterRl.ts`) : il voit aussi la vie, l'énergie et l'équipement des joueurs. — files: db/87_ia_berserker.sql
@@ -31,6 +31,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **docker-infrastructure** [done] (.kb/cards/docker-infrastructure.md) Docker orchestration: dev/prod stacks, Nginx proxy, Postgres migrations — Orchestration Docker du projet : environnements dev et prod indépendants (Postgres 16, Redis 7, backend, frontend, Nginx, outils), migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitat — files: docker-compose.yml, docker-compose.dev.yml, docker-compose.prod.yml, nginx/nginx.conf (+13)
 - **faith-pact-schema** [done] (.kb/cards/faith-pact-schema.md) Migrations 44 et 45 : compositions de pacte (attributions max, changement 48 h), pactes par rang, prières, réglages ; paliers d'amélioration libres — Schéma de la foi et des pactes réglés en admin. — files: db/44_foi_pactes.sql, db/45_pactes_limites_paliers.sql
 - **forum-google-schema** [done] (.kb/cards/forum-google-schema.md) Migrations 38-40 : carte des ressources par monde, connexion Google, forum et pages légales — Schéma de la carte des ressources par monde (38), de la connexion Google (39), du forum public et des pages légales (40) ; en-têtes Nginx et réglages d'environnement associés. — files: db/38_carte_par_monde.sql, db/39_connexion_google.sql, db/40_forum_annonces.sql, nginx/nginx.conf (+3)
+- **gold-nonneg-schema** [done] (.kb/cards/gold-nonneg-schema.md) Migration 88 : or et réserve de boutique jamais négatifs (audit de sécurité, double dépense) — Filet de sécurité en base contre la double dépense : deux achats simultanés ne peuvent plus créer d'or ni vider une réserve en dessous de 0. — files: db/88_or_jamais_negatif.sql
 - **install-update-scripts** [done] (.kb/cards/install-update-scripts.md) Scripts d'installation locale et de mise à jour (dev / prod) — Une commande pour installer le projet en local, une pour tout mettre à jour après une modification du front, du back ou de la base. — files: install.sh, update.sh, install.ps1, update.ps1 (+2)
 - **item-stats-schema** [done] (.kb/cards/item-stats-schema.md) Migration 26 : bonus de caractéristiques des objets (trigger trg_item_bonus), armure magique de base — Migration 26 : bonus de caractéristiques des objets reportés sur la fiche du personnage, armure magique de base, bonus d'armure magique pour l'occupant d'un bâtiment. — files: db/37_puissance_distance.sql, db/36_portee_armes.sql, db/26_objets_caracteristiques.sql, db/32_equipement_carte.sql (+1)
 - **layers-combat-schema** [done] (.kb/cards/layers-combat-schema.md) Migration 46 : couche air des positions, arme à distance, XP de combat / entraînement, XP au coup des monstres — Schéma du lot du 2026-11-27 : deux entités par case (une au sol, une dans les airs), arme à distance, XP de combat et d entraînement par rang, XP au coup par type de monstre. — files: db/46_couches_portee_xp.sql, db/47_xp_defauts_structures.sql
@@ -66,4 +67,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 94 autres fichiers (utiliser `kb search`)
+- … 95 autres fichiers (utiliser `kb search`)

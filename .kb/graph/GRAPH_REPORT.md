@@ -1,7 +1,7 @@
-# Graph Report - infra  (2026-12-11)
+# Graph Report - infra  (2026-12-12)
 
 ## Corpus Check
-- 101 files · ~29,135 words
+- 102 files · ~29,262 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .conf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `db30935e`
+- Built from commit: `42e1e256`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
