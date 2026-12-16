@@ -1,11 +1,19 @@
 name: infra-cd
-on: { push: { tags: ["v*"] } }
+# Déploiement continu : chaque push sur main (migration, compose, nginx…) qui a passé la CI met la production à jour.
+# Les dépôts back et front déclenchent le même déploiement (leur cd.yml). Lancement à la main : onglet Actions › Run workflow.
+on:
+  workflow_run: { workflows: [infra-ci], types: [completed], branches: [main] }
+  workflow_dispatch:
+concurrency: { group: prod-deploy, cancel-in-progress: false }   # deux déploiements ne se chevauchent jamais
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    environment: production
     steps:
       # Action figée sur un commit (v1.2.5) : une étiquette déplacée ne peut pas faire exécuter un autre code avec la clé SSH.
+      # fingerprint : empreinte de la clé d'hôte du serveur (pas de connexion à un faux serveur).
       - uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
-        # Même chemin que le déploiement manuel : fichier de PRODUCTION (GOOGLE_MOCK=0, ports d'outils locaux), migrations rattrapées.
-        with: { host: "${{ secrets.HOST }}", username: "${{ secrets.USER }}", key: "${{ secrets.SSH_KEY }}",
-                script: "cd /srv/angemoniaque/infra && ./update.sh prod" }
+        # update.sh prod : git pull des 3 dépôts (main), sauvegarde de la base, migrations manquantes, images reconstruites.
+        with: { host: "${{ secrets.HOST }}", username: "${{ secrets.USER }}", key: "${{ secrets.SSH_KEY }}", fingerprint: "${{ secrets.SSH_FINGERPRINT }}",
+                command_timeout: 30m, script: "cd /srv/angemoniaque/infra && ./update.sh prod" }

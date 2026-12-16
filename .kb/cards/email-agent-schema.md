@@ -1,0 +1,23 @@
+---
+title: Migrations 90-91 : email vérifié, liens par email, constats de l'agent du serveur
+slug: email-agent-schema
+status: done
+updated: 2026-12-16
+files:
+  - db/90_verification_email.sql
+  - db/91_agent_retours.sql
+symbols:
+  - 
+tests:
+  - scripts/check-sql.sh
+---
+## Purpose
+Schéma de la vérification d'email et du mot de passe oublié (back card email-verification) et des retours de l'agent de maintenance (back card server-agent-api).
+
+## Business rules
+- accounts.email_verified_at : NULL = email à vérifier ; la migration marque vérifiés tous les comptes existants (pas de blocage des anciens joueurs).
+- account_tokens : empreinte SHA-256 du jeton seulement (clé primaire), type verify | reset, expiration, used_at (usage unique).
+- agent_findings : kind incident | bug | improvement, reproducible (NULL = non testé), solution, prompt, theme (statistiques), report_ids (bug_reports.id), status new | accepted | done | rejected.
+
+## Pitfalls
+- Fichiers sans marqueur : appliqués par scripts/migrate.sh s'ils manquent (rejouables : IF NOT EXISTS).

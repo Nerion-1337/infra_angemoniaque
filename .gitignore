@@ -1,2 +1,5 @@
 graphify-out/
 .env
+certbot/
+backups/
+MISE_EN_PRODUCTION.md
