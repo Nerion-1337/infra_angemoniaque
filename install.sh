@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Installation locale d'Angemoniaque (première fois). Usage, depuis le dossier infra :
+# Installation locale d'Augurion (première fois). Usage, depuis le dossier infra :
 #   ./install.sh          → DEV  (http://localhost:8080, code monté, rechargement à chaud)
 #   ./install.sh prod     → PROD (http://localhost, images construites)
 # Ce que fait le script :

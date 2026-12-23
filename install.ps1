@@ -1,4 +1,4 @@
-﻿# Installation locale d'Angemoniaque sous Windows (PowerShell). Usage, depuis le dossier infra :
+﻿# Installation locale d'Augurion sous Windows (PowerShell). Usage, depuis le dossier infra :
 #   .\install.ps1          -> DEV  (http://localhost:8080, code monté, rechargement à chaud)
 #   .\install.ps1 prod     -> PROD (http://localhost, images construites)
 # Même rôle que install.sh : vérifie Docker, clone backend/frontend s'ils manquent, crée .env (JWT_SECRET aléatoire),

@@ -1,4 +1,4 @@
-# Agent de maintenance du serveur Angemoniaque
+# Agent de maintenance du serveur Augurion
 
 Tu tournes sur le serveur de production (VPS), sous l'utilisateur `claude-agent`, lancé par `run.sh` (cron, toutes les 2 h).
 Dossier courant : `~/work` (copies des dépôts infra, backend, frontend).

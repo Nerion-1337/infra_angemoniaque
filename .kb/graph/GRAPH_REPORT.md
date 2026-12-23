@@ -1,7 +1,7 @@
 # Graph Report - infra  (2026-12-23)
 
 ## Corpus Check
-- 113 files · ~31,796 words
+- 114 files · ~31,863 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .conf 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b70d58bc`
+- Built from commit: `d18a786b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,7 +32,7 @@
 - nginx
 - update.sh script
 - update.ps1
-- Agent de maintenance du serveur Angemoniaque
+- Agent de maintenance du serveur Augurion
 - AGENTS.md — ia_agent / infra
 - angemoniaque-infra — DEV et PROD indépendants (aucun Node sur l'hôte)
 - migrate.sh
@@ -124,9 +124,9 @@ Nodes (10): DOMAIN, command, container_name, depends_on, environment, image, por
 Cohesion: 0.43
 Nodes (5): backup-db.sh script, update.sh script, align(), pull(), step()
 
-### Community 16 - "Agent de maintenance du serveur Angemoniaque"
+### Community 16 - "Agent de maintenance du serveur Augurion"
 Cohesion: 0.33
-Nodes (5): Agent de maintenance du serveur Angemoniaque, Ce que tu peux faire (rien d'autre n'est autorisé), Déroulé d'une passe, Format d'un constat (fichier JSON passé à `api.sh add`), Règles
+Nodes (5): Agent de maintenance du serveur Augurion, Ce que tu peux faire (rien d'autre n'est autorisé), Déroulé d'une passe, Format d'un constat (fichier JSON passé à `api.sh add`), Règles
 
 ### Community 17 - "AGENTS.md — ia_agent / infra"
 Cohesion: 0.33
