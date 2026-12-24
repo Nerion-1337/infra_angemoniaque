@@ -5,8 +5,11 @@
 | Jeu | http://localhost:8080 | http://localhost |
 | PgAdmin / Postgres | 127.0.0.1:5051 / 127.0.0.1:5433 | 127.0.0.1:5050 / interne |
 | Portainer | — | 127.0.0.1:9000 |
+| Emails | Mailpit (faux SMTP) : boîte http://localhost:8025, rien ne part | SMTP réel (Hostinger, réglé dans .env) |
 | Données | volume pgdata_dev | volume pgdata |
 Ils peuvent tourner en même temps sans s'écraser. Commandes : voir Makefile.
+
+Emails en dev : le compose de dev force `SMTP_HOST=mailpit` (il l'emporte sur `.env`) : même code d'envoi que la prod, mais tout email (activation, mot de passe oublié, liens envoyés par l'admin) arrive dans la boîte Mailpit http://localhost:8025, même si `.env` contient le SMTP de la prod. Les liens pointent vers http://localhost:8080.
 PgAdmin, Portainer, Postgres et le back en direct n'écoutent que sur la machine (127.0.0.1) ; à distance : tunnel SSH, ex. `ssh -L 5050:127.0.0.1:5050 serveur` puis http://localhost:5050.
 
 ## Installer et mettre à jour (scripts tout-en-un, depuis `infra/`)

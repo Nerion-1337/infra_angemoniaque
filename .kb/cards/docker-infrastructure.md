@@ -2,7 +2,7 @@
 title: Docker orchestration: dev/prod stacks, Nginx proxy, Postgres migrations
 slug: docker-infrastructure
 status: done
-updated: 2026-12-23
+updated: 2026-12-24
 files:
   - docker-compose.yml
   - docker-compose.dev.yml
@@ -61,6 +61,7 @@ migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitation et Ma
 - Nginx : `X-Real-IP $remote_addr` vers le back (limitation de débit) ; code admin servi après `auth_request` vers `/auth/admin-asset` (`/assets-admin/` en prod, `/src/admin/` en dev) ; prod : CSP (scripts du site, polices Google), X-Frame-Options DENY, nosniff, Referrer-Policy, Permissions-Policy, server_tokens off.
 - README : section Sécurité (JWT_SECRET, premier admin par `make dev-admin|prod-admin`, débit, anti-robot).
 - Le jeu s'appelle « Augurion » (2026-12-24) ; les identifiants techniques gardent « angemoniaque » (projets et images Docker, base, volumes, certificat) : les renommer casserait les volumes et la prod existants.
+- Dev : service Mailpit (faux SMTP, boîte 127.0.0.1:8025) ; le back du dev force SMTP_HOST=mailpit, SMTP_TLS=off, PUBLIC_URL=http://localhost:8080 dans `environment` (prioritaire sur env_file) : aucun email réel ne part du dev, même avec le SMTP de prod dans son fichier d'environnement. La stack de test de l'agent (plateforme, 6 services max) n'a pas de Mailpit : liens dans les journaux du back.
 
 ## Gotchas
 - Nginx résout `backend` / `frontend` par le DNS Docker (`resolver 127.0.0.11 valid=10s`) avec des variables dans `proxy_pass` : un conteneur recréé par `up -d --build` change d'IP ; avec un nom fixe, Nginx gardait l'ancienne adresse → 502 à la connexion jusqu'à son redémarrage (reproduit puis corrigé le 2026-11-25). Avec une variable, le préfixe `/api` est retiré par `rewrite … break` (paramètres conservés).

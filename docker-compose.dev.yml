@@ -29,10 +29,17 @@ services:
     image: angemoniaque-backend:dev
     build: { context: "${BACKEND_PATH:-../backend}", target: dev }
     env_file: .env
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}",
+      # Emails du dev : TOUJOURS vers Mailpit (boîte locale http://localhost:8025), même si le fichier d'environnement contient le SMTP de la prod (environment l'emporte sur env_file)
+      SMTP_HOST: mailpit, SMTP_PORT: "1025", SMTP_USER: "", SMTP_PASS: "", SMTP_TLS: "off", PUBLIC_URL: "http://localhost:8080" }
     volumes: ["${BACKEND_PATH:-../backend}:/app", "backend_modules_dev:/app/node_modules"]
     ports: ["127.0.0.1:3001:3000"]   # local seulement : en direct (sans Nginx), X-Real-IP serait falsifiable (limites de débit)
-    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
+    depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy }, mailpit: { condition: service_started } }
+  mailpit:
+    # Faux serveur SMTP du dev : retient tous les emails (activation, mot de passe oublié) ; boîte web : http://localhost:8025
+    container_name: ange-dev-mailpit
+    image: axllent/mailpit:v1.21
+    ports: ["127.0.0.1:8025:8025"]
   frontend:
     container_name: ange-dev-frontend
     image: angemoniaque-frontend:dev

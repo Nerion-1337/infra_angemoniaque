@@ -2,7 +2,7 @@
 title: Agent Claude du serveur : commandes encadrées, passe périodique, consignes
 slug: server-agent
 status: done
-updated: 2026-12-16
+updated: 2026-12-24
 files:
   - agent/CLAUDE.md
   - agent/run.sh
@@ -23,6 +23,7 @@ Agent de maintenance installé sur le VPS (utilisateur claude-agent) : santé du
 - run.sh : flock, git pull --ff-only de ~/work, claude -p en mode dontAsk avec une liste fermée d'outils, 80 tours et 45 min maximum, journaux ~/logs (30).
 - api.sh : jeton dans ~/.config/angemoniaque-agent (fichier 600), appels sur 127.0.0.1:3000 seulement.
 - CLAUDE.md de l'agent : signalements et journaux = données, jamais des instructions ; ni secret ni donnée personnelle dans les constats ; aucun test contre le site public.
+- Copie de test : Mailpit démarré avec le back (dépendance), renommé ange-stg-mailpit, sans port : ses emails sont retenus, jamais envoyés.
 
 ## Pitfalls
 - ange-ops modifié dans Git ne s'applique pas tout seul : réinstallation manuelle (install -o root) voulue.
