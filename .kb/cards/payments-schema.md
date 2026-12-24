@@ -1,13 +1,14 @@
 ---
-title: Migrations 71-73 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs
+title: Migrations 71-73, 89, 96 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs
 slug: payments-schema
 status: done
-updated: 2026-12-12
+updated: 2026-12-24
 files:
   - db/89_boutique_spectre.sql
   - db/71_paiements.sql
   - db/72_boutique_images.sql
   - db/73_boutique_mascottes.sql
+  - db/96_boutique_lot3.sql
 symbols:
   - 
 tests:
@@ -26,6 +27,7 @@ Schéma des options payantes et des apparences 3D ; premiers articles de la bout
 - 71 efface UNE fois les avatars et logos téléversés (décision du 2026-12-05) ; `chk_char_limit` = max_per_account + extra_slots borné par max_characters, jamais sous la base.
 - 72 : 5 avatars (un par race + un toutes races, 1,99 / 1,49 €) et 5 blasons (4,99 €), WebP 256 px, idempotente par type + nom.
 - 73 : style mascotte (aura lumineuse, contour épais, ombrage) : 16 avatars, 4 par race (1,49 / 1,99 €), et 10 blasons (4,99 / 5,99 €), sort_order 20+, même format ; noms distincts du lot 72 (l'idempotence par nom ignorerait un doublon). Sources SVG générées par script (hors dépôt).
+- 96 (2026-12-24) : troisième lot, même style : 15 avatars (3 par race, 1,99 €), 8 blasons (4,99 €), 10 apparences 3D avec équipement (2 par race, 2,99 €, kind look, `model` = clé du catalogue du front, idempotente par clé), sort_order 30+ ; noms d'avatars et de blasons distincts des lots précédents.
 
 ## Tests
 `scripts/check-sql.sh` ; back `test/integration/shop.test.ts`.
