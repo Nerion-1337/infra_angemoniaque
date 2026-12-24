@@ -2,7 +2,7 @@
 title: Production Hostinger : HTTPS, déploiement continu, sauvegarde avant migration
 slug: prod-deploy
 status: done
-updated: 2026-12-16
+updated: 2026-12-24
 files:
   - docker-compose.prod.yml
   - nginx/nginx.conf
@@ -27,6 +27,8 @@ Mise en production sur un VPS (Hostinger) : HTTPS Let's Encrypt, en-têtes de s�
 - update.sh prod : verrou flock (déploiements simultanés de 3 dépôts), sauvegarde scripts/backup-db.sh prod AVANT le migrator, reconstruction, docker image prune.
 - backup-db.sh : docker compose exec -T (pas -t : CRLF), gzip dans backups/, 14 derniers gardés ; backups/ et certbot/ ignorés par Git.
 - CD : cd.yml (workflow_run de infra-ci réussi sur main, ou à la main) et job deploy des CI back/front → ssh-action figée + empreinte d'hôte (SSH_FINGERPRINT) → ./update.sh prod ; environnement GitHub « production ».
+
+- update.sh prod télécharge aussi la base de localisation des IP (scripts/geoip.sh, avant les migrations) ; le back la lit en lecture seule depuis ./geo.
 
 ## Pitfalls
 - La CI teste nginx -t avec un certificat jetable (le gabarit exige un certificat présent).

@@ -63,6 +63,8 @@ migrations SQL ordonnées du schéma `game_schema`, scripts d'exploitation et Ma
 - Le jeu s'appelle « Augurion » (2026-12-24) ; les identifiants techniques gardent « angemoniaque » (projets et images Docker, base, volumes, certificat) : les renommer casserait les volumes et la prod existants.
 - Dev : service Mailpit (faux SMTP, boîte 127.0.0.1:8025) ; le back du dev force SMTP_HOST=mailpit, SMTP_TLS=off, PUBLIC_URL=http://localhost:8080 dans `environment` (prioritaire sur env_file) : aucun email réel ne part du dev, même avec le SMTP de prod dans son fichier d'environnement. La stack de test de l'agent (plateforme, 6 services max) n'a pas de Mailpit : liens dans les journaux du back.
 
+- Back (dev et prod) : `./geo` monté en lecture seule sur /geo (base de localisation des IP, GEOIP_DB par défaut /geo/dbip-city-lite.mmdb) ; dossier rempli par scripts/geoip.sh ; absent = pas de localisation, le back démarre quand même.
+
 ## Gotchas
 - Nginx résout `backend` / `frontend` par le DNS Docker (`resolver 127.0.0.11 valid=10s`) avec des variables dans `proxy_pass` : un conteneur recréé par `up -d --build` change d'IP ; avec un nom fixe, Nginx gardait l'ancienne adresse → 502 à la connexion jusqu'à son redémarrage (reproduit puis corrigé le 2026-11-25). Avec une variable, le préfixe `/api` est retiré par `rewrite … break` (paramètres conservés).
 - Copies Windows (CRLF) : le migrator retire les `\r` (`sed 's/\r$$//'`, `$$` = échappement compose) avant d'exécuter `migrate.sh` ; `.gitattributes` (eol=lf) ne réécrit pas les fichiers déjà extraits.

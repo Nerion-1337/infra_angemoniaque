@@ -1,121 +1,127 @@
 {
   ".github/workflows/cd.yml": {
     "mtime": 1797457912.2812238,
-    "seen": 1798073549.623757,
+    "seen": 1798104502.0015872,
     "ast_hash": "cdc0c87edfb40bc71ea12a4f731761bb",
     "semantic_hash": ""
   },
   ".github/workflows/ci.yml": {
     "mtime": 1797457912.2812238,
-    "seen": 1798073549.6237617,
+    "seen": 1798104502.0015922,
     "ast_hash": "8d44a96bfff851d6b0e613c268dd8130",
     "semantic_hash": ""
   },
   "agent/ange-ops": {
     "mtime": 1797458912.8761342,
-    "seen": 1798073549.623763,
+    "seen": 1798104502.0015936,
     "ast_hash": "396264f59e5f36e482df9f3391d2567e",
     "semantic_hash": ""
   },
   "agent/api.sh": {
     "mtime": 1797458918.8241515,
-    "seen": 1798073549.6237643,
+    "seen": 1798104502.0015945,
     "ast_hash": "87ec98769a17fe8edbcbb8fa57172905",
     "semantic_hash": ""
   },
   "agent/run.sh": {
     "mtime": 1797458947.792236,
-    "seen": 1798073549.6237648,
+    "seen": 1798104502.001595,
     "ast_hash": "c6aaa4a1ba4b4203719de7583c04c128",
     "semantic_hash": ""
   },
   "agent/staging.override.yml": {
     "mtime": 1798073491.2998433,
-    "seen": 1798073549.6237655,
+    "seen": 1798104502.0015957,
     "ast_hash": "29313122d718056ae9eb9b2d901a216d",
     "semantic_hash": ""
   },
   "docker-compose.dev.yml": {
-    "mtime": 1798073230.6303513,
-    "seen": 1798073549.6237664,
-    "ast_hash": "9a02feddaec1fcefccf3f90bf1590b79",
+    "mtime": 1798102955.7135358,
+    "seen": 1798104502.0015996,
+    "ast_hash": "0f845c9b4db098178ca23215a50c5012",
     "semantic_hash": ""
   },
   "docker-compose.prod.yml": {
-    "mtime": 1797457839.8050065,
-    "seen": 1798073549.623767,
-    "ast_hash": "e11b2a3c5a0e76432c6eddb936632bff",
+    "mtime": 1798102955.7135358,
+    "seen": 1798104502.0015998,
+    "ast_hash": "a8105df107ce56279936b43afae038a4",
     "semantic_hash": ""
   },
   "docker-compose.yml": {
     "mtime": 1797033838.857819,
-    "seen": 1798073549.6237679,
+    "seen": 1798104502.0016003,
     "ast_hash": "ba5fce0c88437eb0c7802ffd0d844c1d",
     "semantic_hash": ""
   },
   "install.ps1": {
     "mtime": 1798067647.621451,
-    "seen": 1798073549.6237686,
+    "seen": 1798104502.001601,
     "ast_hash": "44c0ffd753e8158803e4549efb177129",
     "semantic_hash": ""
   },
   "install.sh": {
     "mtime": 1798067647.621451,
-    "seen": 1798073549.6237693,
+    "seen": 1798104502.0016015,
     "ast_hash": "bf3603b193852437a9b20c8158043c2d",
     "semantic_hash": ""
   },
   "scripts/backup-db.sh": {
     "mtime": 1797457945.5653234,
-    "seen": 1798073549.6237705,
+    "seen": 1798104502.0016026,
     "ast_hash": "172b12db726c7d7487298b527a2f76f0",
     "semantic_hash": ""
   },
   "scripts/check-sql.sh": {
     "mtime": 1792431111.3104641,
-    "seen": 1798073549.6237712,
+    "seen": 1798104502.0016031,
     "ast_hash": "487e7ca39bd07ed0f9d2cfb4bf95228b",
+    "semantic_hash": ""
+  },
+  "scripts/geoip.sh": {
+    "mtime": 1798102955.7135358,
+    "seen": 1798104502.0016036,
+    "ast_hash": "3813f1552f6d52ba3eb475d2c3fbf5f2",
     "semantic_hash": ""
   },
   "scripts/init-tls.sh": {
     "mtime": 1797457893.4571674,
-    "seen": 1798073549.6237721,
+    "seen": 1798104502.001604,
     "ast_hash": "4c09834bcf79367e16cb6f0acbd3ec63",
     "semantic_hash": ""
   },
   "scripts/migrate.sh": {
     "mtime": 1796205759.4702647,
-    "seen": 1798073549.6237729,
+    "seen": 1798104502.001605,
     "ast_hash": "f05c90b6e996b523f5cbb1a237126c05",
     "semantic_hash": ""
   },
   "update.ps1": {
-    "mtime": 1796219656.2464745,
-    "seen": 1798073549.6237738,
-    "ast_hash": "ed29a9e77ba098aec56471cd532c3ff8",
+    "mtime": 1798102955.7135358,
+    "seen": 1798104502.0016057,
+    "ast_hash": "ad2aa9826880f12fa17f63de266e5678",
     "semantic_hash": ""
   },
   "update.sh": {
-    "mtime": 1797457941.2613103,
-    "seen": 1798073549.6237743,
-    "ast_hash": "fd926c3909820ed0208a7d4582fc879a",
+    "mtime": 1798102955.7135358,
+    "seen": 1798104502.0016062,
+    "ast_hash": "6a0f950771627a61277b83f530a9111d",
     "semantic_hash": ""
   },
   "AGENTS.md": {
     "mtime": 1792433304.286265,
-    "seen": 1798073549.623775,
+    "seen": 1798104502.0016065,
     "ast_hash": "c2ece11cc036461004ddc59422e3c76e",
     "semantic_hash": ""
   },
   "README.md": {
     "mtime": 1798073491.2998433,
-    "seen": 1798073549.6237755,
+    "seen": 1798104502.0016074,
     "ast_hash": "746d80606d945bef42df0e6f1c282fde",
     "semantic_hash": ""
   },
   "agent/CLAUDE.md": {
     "mtime": 1798067647.621451,
-    "seen": 1798073549.6237762,
+    "seen": 1798104502.0016093,
     "ast_hash": "126eb4244d7930bc97f45ba0d91dafbf",
     "semantic_hash": ""
   }

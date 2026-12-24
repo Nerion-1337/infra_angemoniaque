@@ -40,6 +40,7 @@ services:
     environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0", PUBLIC_URL: "https://${DOMAIN}" }
     # Port local seulement : l'agent de maintenance du serveur appelle /agent/* ici (Nginx refuse /api/agent/ depuis Internet).
     ports: ["127.0.0.1:3000:3000"]
+    volumes: ["./geo:/geo:ro"]   # base de localisation des IP (scripts/geoip.sh, lancé par update.sh)
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
     <<: *base

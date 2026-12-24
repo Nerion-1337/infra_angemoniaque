@@ -42,6 +42,8 @@ if [ "$MODE" = prod ]; then
   # Un seul déploiement à la fois (push simultanés sur infra, back et front : trois déploiements continus).
   exec 9>/tmp/angemoniaque-update.lock; flock 9
 fi
+step "Localisation des IP (base DB-IP, mensuelle)"
+./scripts/geoip.sh
 step "Base de données : migrations manquantes"
 "${DC[@]}" up -d postgres redis
 # Production : sauvegarde AVANT de migrer (une migration ratée se répare à partir de ce fichier, backups/).
