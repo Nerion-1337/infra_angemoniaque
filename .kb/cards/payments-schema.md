@@ -1,9 +1,10 @@
 ---
-title: Migrations 71-73, 89, 96 : options payantes (Stripe), cosmétiques, places de personnage, apparence 3D des races et rangs
+title: Migrations 71-73, 89, 96, 97 : options payantes (Stripe), cosmétiques, places de personnage et de stockage, apparence 3D des races et rangs
 slug: payments-schema
 status: done
 updated: 2026-12-24
 files:
+  - db/97_stockage_payant.sql
   - db/89_boutique_spectre.sql
   - db/71_paiements.sql
   - db/72_boutique_images.sql
@@ -18,6 +19,7 @@ tests:
 Schéma des options payantes et des apparences 3D ; premiers articles de la boutique.
 
 ## Business rules
+- (97) `storage_offers` (bag / chest / guild_chest : prix > 0, places par achat, achats max, active ; 3 offres livrées 1,99 / 1,99 / 2,99 €, +5 places, 4 achats), `characters.<kind>_paid_slots` / `_paid_buys`, `payments.storage_kind`, contrainte `payments_kind_check` recréée avec `storage`. Idempotente.
 - Migration 89 : 5 avatars de boutique pour la race Spectre (Spectre du Linceul 1,99 €, Dame des Brumes 1,99 €, Veilleur des Tombes, Revenant Écarlate, Âme Errante 1,49 €), WebP 256×256 style mascotte, idempotente par type + nom ; comme les 72-73 des autres races.
 - `cosmetics` : kind avatar|crest|look, race (NULL = toutes), name, image (data URL, avatar/blason) XOR model (clé d'apparence, look), price_cents 0..1e6 (0 = gratuit), active, sort_order.
 - `cosmetic_owned(account_id, cosmetic_id)`, `guild_crests(guild_id, cosmetic_id)` : acquisitions (cascade).
