@@ -16,7 +16,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - tests SQL (psql requis) : `scripts/check-sql.sh` ; backup : `scripts/backup-db.sh [dev|prod]`
 - kb : backend d'embedding `hash` (offline) dans `.kb/config.json`
 
-## Features (51)
+## Features (52)
 - **activations-xp-schema** [done] (.kb/cards/activations-xp-schema.md) Migration 49 : XP totale accumulée, structure visible, éléments d'activation des structures — Schéma de l'activation générique des structures, de l'XP totale accumulée par joueur et de la visibilité des structures sur la carte. — files: db/49_activations_xp_totale.sql
 - **ai-mode-schema** [done] (.kb/cards/ai-mode-schema.md) Migration 85 : mode d'IA par monstre (règles ou apprise) — IA des monstres apprise par renforcement (back `ml/`, `src/game/monsterRl.ts`), choisie par monstre posé. — files: db/85_ia_apprise.sql
 - **berserker-schema** [done] (.kb/cards/berserker-schema.md) Migration 87 : IA berserker (mode et activation automatique) — 2e modèle d'IA des monstres (back `monsterRl.ts`) : il voit aussi la vie, l'énergie et l'équipement des joueurs. — files: db/87_ia_berserker.sql
@@ -25,6 +25,7 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **building-activation-schema** [done] (.kb/cards/building-activation-schema.md) Migration 28 : conditions d activation des bâtiments — Migration 28 : conditions d'activation de la capacité d'un bâtiment. — files: db/28_activation_batiments.sql
 - **buildings-schema** [done] (.kb/cards/buildings-schema.md) Migration 22 : bâtiments paramétrables et unicité des cases séparée — Migration 22 : colonnes des bâtiments paramétrables et séparation de l'unicité des cases (entités / bâtiments). — files: db/22_batiments.sql
 - **creature-look-schema** [done] (.kb/cards/creature-look-schema.md) Migration 41 : design 3D et icône des types de monstres — Design 3D et icône d'un type de monstre (admin « Monstres »). — files: db/41_designs_icones.sql
+- **death-teleport-schema** [done] (.kb/cards/death-teleport-schema.md) Migration 98 : morts des personnages, condition du Spectre — Support du lot « mort en un lieu, races par carte, téléportation » (back, fiche `death-teleport`). — files: db/98_mort_races_teleportation.sql
 - **deposits-schema** [done] (.kb/cards/deposits-schema.md) Migrations 23, 30, 31 : secteurs de ressources, leurs ressources, conditions de récolte — Migrations 23 et 30 : secteurs de ressources (zone d'un monde) et leurs ressources. — files: db/70_stock_par_case.sql, db/23_gisements.sql, db/30_secteurs_ressources.sql, db/31_conditions_recolte.sql (+1)
 - **divine-energy-cost-schema** [done] (.kb/cards/divine-energy-cost-schema.md) Migration 42 : colonnes divine_energy_cost (sorts, recettes, cases) — Ajoute le coût en énergie divine, à côté du coût en énergie, aux sorts, recettes de parchemin et types de case. — files: db/42_energie_divine_couts.sql
 - **divine-families-schema** [done] (.kb/cards/divine-families-schema.md) Familles divines (migration 16) : divine_families, items.divine_family, divine_items.item_id — Migration 16 : objets divins gérés comme les autres objets (ligne `items` de rareté divin) et familles libres au-delà de relique / arcane / artefact, chacune avec un plafond d'exemplaires. — files: db/16_familles_divines.sql
@@ -70,4 +71,4 @@ _Généré par `kb overview` — ne pas éditer ici ; notes manuelles dans `.kb/
 - **world2-angel-demon** [done] (.kb/cards/world2-angel-demon.md) Monde Anges & Démons : migration 09_world2.sql (carte 300x300) — Adapte la base au monde 2 (Anges & Démons) : taille de la carte, capitales, portes, arrivées des portails humains, gardiens divins. — files: db/09_world2.sql
 
 ## File map
-- … 108 autres fichiers (utiliser `kb search`)
+- … 109 autres fichiers (utiliser `kb search`)
