@@ -49,6 +49,22 @@ if (-not $NoPull) {
 $env:INFRA_PULLED = $null
 
 Step 'Base de données : migrations manquantes'
+Step "Localisation des IP (base DB-IP, mensuelle)"
+# Admin › Joueurs › Comptes : base « IP to City Lite » de DB-IP (CC BY 4.0), téléchargée si absente ou vieille de plus de 35 jours.
+$GeoFile = 'geo/dbip-city-lite.mmdb'; New-Item -ItemType Directory -Force geo | Out-Null
+if ((Test-Path $GeoFile) -and ((Get-Item $GeoFile).LastWriteTime -gt (Get-Date).AddDays(-35))) { Write-Host 'Base de localisation des IP à jour' }
+else {
+  $ok = $false
+  foreach ($m in @((Get-Date).ToString('yyyy-MM'), (Get-Date).AddMonths(-1).ToString('yyyy-MM'))) {
+    try {
+      Invoke-WebRequest "https://download.db-ip.com/free/dbip-city-lite-$m.mmdb.gz" -OutFile 'geo/dl.mmdb.gz' -UseBasicParsing
+      $in = [IO.File]::OpenRead((Resolve-Path 'geo/dl.mmdb.gz')); $gz = New-Object IO.Compression.GZipStream($in, [IO.Compression.CompressionMode]::Decompress)
+      $out = [IO.File]::Create((Join-Path (Resolve-Path geo) 'dl.mmdb')); $gz.CopyTo($out); $out.Close(); $gz.Close(); $in.Close()
+      Move-Item -Force 'geo/dl.mmdb' $GeoFile; Remove-Item -Force 'geo/dl.mmdb.gz'; Write-Host "Base de localisation des IP : DB-IP $m"; $ok = $true; break
+    } catch { }
+  }
+  if (-not $ok) { Write-Host "Base de localisation des IP non téléchargée (réseau ?) : l'admin affichera les IP sans pays ni ville." -ForegroundColor DarkYellow }
+}
 Dc up -d postgres redis
 Dc run --rm migrator
 

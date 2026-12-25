@@ -1,4 +1,4 @@
-﻿# Installation locale d'Angemoniaque sous Windows (PowerShell). Usage, depuis le dossier infra :
+﻿# Installation locale d'Augurion sous Windows (PowerShell). Usage, depuis le dossier infra :
 #   .\install.ps1          -> DEV  (http://localhost:8080, code monté, rechargement à chaud)
 #   .\install.ps1 prod     -> PROD (http://localhost, images construites)
 # Même rôle que install.sh : vérifie Docker, clone backend/frontend s'ils manquent, crée .env (JWT_SECRET aléatoire),
@@ -45,13 +45,7 @@ else {
   $secret = -join ($bytes | ForEach-Object { $_.ToString('x2') })
   $text = (Get-Content .env.example -Raw -ErrorAction Stop) -replace '(?m)^JWT_SECRET=.*$', "JWT_SECRET=$secret"
   [IO.File]::WriteAllText((Join-Path $PWD '.env'), $text, (New-Object Text.UTF8Encoding $false))   # UTF-8 sans BOM (lu par Docker)
-  Write-Host '.env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, ADMIN_EMAIL, Google (README).'
-}
-
-# Compte administrateur : demandé s'il n'est pas réglé (le compte inscrit avec cet email devient admin s'il n'y en a encore aucun).
-if (-not (Select-String -Path .env -Pattern '^ADMIN_EMAIL=' -Quiet)) {
-  $admin = Read-Host "Email du compte administrateur (celui avec lequel vous vous inscrivez ou êtes déjà inscrit)"
-  if ($admin) { [IO.File]::AppendAllText((Join-Path $PWD '.env'), "`nADMIN_EMAIL=$admin`n", (New-Object Text.UTF8Encoding $false)); Write-Host 'ADMIN_EMAIL ajouté à .env.' }
+  Write-Host '.env créé depuis .env.example (JWT_SECRET aléatoire). Relisez-le : mots de passe Postgres / PgAdmin, Google (README).'
 }
 
 Step "Construction et démarrage ($Mode)"
@@ -63,6 +57,6 @@ Dc up -d
 
 Step "Attente du jeu sur $Url"
 for ($i = 0; $i -lt 60; $i++) {
-  try { Invoke-WebRequest $Url -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop | Out-Null; Write-Host "`nPrêt : $Url" -ForegroundColor Green; Dc ps; exit 0 } catch { Start-Sleep 3; Write-Host -NoNewline '.' }
+  try { Invoke-WebRequest $Url -UseBasicParsing -TimeoutSec 3 -ErrorAction Stop | Out-Null; Write-Host "`nPrêt : $Url" -ForegroundColor Green; Dc ps; Write-Host "Premier administrateur : inscrivez-vous dans le jeu, puis : docker compose -f docker-compose.$Mode.yml exec backend $(if ($Mode -eq 'prod') { 'node dist/scripts/makeAdmin.js' } else { 'npx tsx src/scripts/makeAdmin.ts' }) votre@email"; exit 0 } catch { Start-Sleep 3; Write-Host -NoNewline '.' }
 }
 Write-Host "`nLe jeu ne répond pas encore. Journaux : docker compose -f $File logs -f backend frontend"; exit 1

@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Seules commandes Docker permises à l'agent du serveur (utilisateur claude-agent, SANS groupe docker : le groupe docker = root).
+# Installé root:root 755 dans /usr/local/sbin/ange-ops ; sudoers : claude-agent ALL=(root) NOPASSWD: /usr/local/sbin/ange-ops
+# Arguments vérifiés un par un ; jamais d'eval, jamais de commande libre.
+#   ange-ops ps                          état des conteneurs de production
+#   ange-ops logs <service> [lignes]     journaux d'un service de production (200 lignes par défaut, 2000 max)
+#   ange-ops health                      réponse du back, place disque, mémoire
+#   ange-ops staging up|down|reset       copie de test (code du dossier de l'agent, base de test vierge avec reset)
+#   ange-ops staging test <fichier>      un fichier de test du back (test/….test.ts) dans la copie de test
+set -euo pipefail
+PROD=/srv/angemoniaque/infra; WORK=/home/claude-agent/work
+P=(docker compose -f "$PROD/docker-compose.prod.yml" --project-directory "$PROD")
+S=(docker compose -p angemoniaque-staging -f "$WORK/infra/docker-compose.dev.yml" -f "$WORK/infra/agent/staging.override.yml" --project-directory "$WORK/infra")
+die() { echo "ange-ops : $*" >&2; exit 2; }
+case "${1:-}" in
+  ps) "${P[@]}" ps ;;
+  logs)
+    [[ "${2:-}" =~ ^(backend|frontend|nginx|postgres|redis|migrator|certbot)$ ]] || die "service inconnu"
+    n="${3:-200}"; [[ "$n" =~ ^[0-9]{1,4}$ ]] && (( n <= 2000 )) || die "nombre de lignes invalide"
+    "${P[@]}" logs --no-color --tail "$n" "$2" ;;
+  health)
+    curl -s -o /dev/null -w 'back : HTTP %{http_code} en %{time_total} s\n' http://127.0.0.1:3000/legal/cgu || echo "back : injoignable"
+    df -h / | tail -1; free -m | head -2 ;;
+  staging)
+    case "${2:-}" in
+      up) "${S[@]}" up -d postgres redis backend && "${S[@]}" run --rm migrator ;;
+      down) "${S[@]}" down ;;
+      reset) "${S[@]}" down -v ;;
+      test) [[ "${3:-}" =~ ^test/[A-Za-z0-9_/.-]+\.test\.ts$ && "${3}" != *..* ]] || die "fichier de test invalide (test/….test.ts)"
+            "${S[@]}" exec -T backend npx vitest run --no-file-parallelism "$3" ;;
+      *) die "staging up|down|reset|test <fichier>" ;;
+    esac ;;
+  *) die "commande inconnue (ps, logs, health, staging)" ;;
+esac

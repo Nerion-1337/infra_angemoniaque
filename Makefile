@@ -9,6 +9,9 @@ dev-deps:   ; $(DEV) exec backend npm install && $(DEV) exec frontend npm instal
 test-back:  ; docker build --target test ../backend
 test-front: ; docker build --target test ../frontend
 test-int:   ; $(DEV) exec -e ADMIN_EMAIL=admin-test@ange.local backend npx vitest run
+# Premier administrateur (compte déjà inscrit dans le jeu) : make dev-admin EMAIL=vous@exemple.fr (prod-admin en production).
+dev-admin:  ; $(DEV) exec backend npx tsx src/scripts/makeAdmin.ts $(EMAIL)
+prod-admin: ; $(PROD) exec backend node dist/scripts/makeAdmin.js $(EMAIL)
 psql-dev:   ; $(DEV) exec postgres sh -c 'psql -U $$POSTGRES_USER $$POSTGRES_DB'
 prod-up: init  ; $(PROD) up -d --build
 prod-down:  ; $(PROD) down

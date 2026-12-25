@@ -38,8 +38,16 @@ if [ "$PULL" = yes ]; then
   NPM_BACK="$(pull "$BACK" "$b0")"; NPM_FRONT="$(pull "$FRONT" "$f0")"
 fi
 
+if [ "$MODE" = prod ]; then
+  # Un seul déploiement à la fois (push simultanés sur infra, back et front : trois déploiements continus).
+  exec 9>/tmp/angemoniaque-update.lock; flock 9
+fi
+step "Localisation des IP (base DB-IP, mensuelle)"
+./scripts/geoip.sh
 step "Base de données : migrations manquantes"
 "${DC[@]}" up -d postgres redis
+# Production : sauvegarde AVANT de migrer (une migration ratée se répare à partir de ce fichier, backups/).
+if [ "$MODE" = prod ]; then ./scripts/backup-db.sh prod; fi
 "${DC[@]}" run --rm migrator
 
 if [ "$MODE" = dev ]; then
@@ -51,8 +59,9 @@ if [ "$MODE" = dev ]; then
   "${DC[@]}" restart backend frontend nginx   # nginx : relit sa configuration (montée en lecture seule)
 else
   step "Reconstruction des images et redémarrage"
-  "${DC[@]}" up -d --build backend frontend nginx
+  "${DC[@]}" up -d --build backend frontend nginx certbot
   "${DC[@]}" restart nginx   # relit sa configuration (montée en lecture seule)
+  docker image prune -f >/dev/null   # anciennes images sans étiquette (sinon le disque du VPS se remplit à chaque déploiement)
 fi
 
 step "Dernières migrations jouées"

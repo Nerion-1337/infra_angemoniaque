@@ -11,7 +11,7 @@ services:
   backend:
     build: ${BACKEND_PATH:-../backend}
     env_file: .env
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0", GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}", GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}", ID_STRIPE: "${ID_STRIPE:-}", KEY_STRIPE: "${KEY_STRIPE:-}", STRIPE_ENDPOINT_SECRET: "${STRIPE_ENDPOINT_SECRET:-}" }
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
     build: ${FRONTEND_PATH:-../frontend}
@@ -24,9 +24,9 @@ services:
   pgadmin:
     image: dpage/pgadmin4
     env_file: .env
-    ports: ["5050:80"]
+    ports: ["127.0.0.1:5050:80"]   # outils d'administration : jamais exposés sur Internet (ssh -L 5050:127.0.0.1:5050 serveur)
   portainer:
     image: portainer/portainer-ce
-    ports: ["9000:9000"]
+    ports: ["127.0.0.1:9000:9000"]   # Portainer = socket Docker = root sur l'hôte : local seulement (tunnel SSH)
     volumes: [/var/run/docker.sock:/var/run/docker.sock, portainer:/data]
 volumes: { pgdata: {}, portainer: {} }

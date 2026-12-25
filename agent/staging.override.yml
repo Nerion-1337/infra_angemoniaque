@@ -1,0 +1,8 @@
+# Copie de test de l'agent du serveur (projet angemoniaque-staging, `ange-ops staging …`) : base, cache et back seulement,
+# noms de conteneurs propres, aucun port publié (rien d'exposé sur Internet, aucun conflit avec la production).
+services:
+  postgres: { container_name: ange-stg-postgres, ports: !reset [] }
+  migrator: { container_name: ange-stg-migrator }
+  redis: { container_name: ange-stg-redis }
+  backend: { container_name: ange-stg-backend, ports: !reset [] }
+  mailpit: { container_name: ange-stg-mailpit, ports: !reset [] }   # emails de la copie de test retenus (jamais envoyés)

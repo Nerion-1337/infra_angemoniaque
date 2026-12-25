@@ -1,10 +1,17 @@
 # PROD — projet "angemoniaque-prod" : conteneurs ange-prod-*, volumes et réseau propres, images :prod
+# HTTPS (Let's Encrypt) : DOMAIN dans .env, certificat initial par ./scripts/init-tls.sh (MISE_EN_PRODUCTION.md), renouvelé par `certbot`.
 name: angemoniaque-prod
+# Tous les services : redémarrés après un reboot du serveur, journaux Docker plafonnés (sinon le disque se remplit).
+x-base: &base
+  restart: unless-stopped
+  logging: { driver: json-file, options: { max-size: "20m", max-file: "5" } }
 services:
   postgres:
+    <<: *base
     container_name: ange-prod-postgres
     image: postgres:16
-    env_file: .env
+    # Variables propres à Postgres seulement (pas tout le .env : clés Stripe, SMTP… n'ont rien à y faire).
+    environment: { POSTGRES_USER: "${POSTGRES_USER}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: "${POSTGRES_DB}" }
     volumes: [pgdata:/var/lib/postgresql/data, ./db:/docker-entrypoint-initdb.d:ro]
     healthcheck: { test: ["CMD-SHELL","pg_isready -U $${POSTGRES_USER}"], interval: 5s, retries: 10 }
   migrator:
@@ -12,43 +19,62 @@ services:
     # que sur volume vierge) ; sans effet sur un volume déjà migré (suivi schema_migrations).
     container_name: ange-prod-migrator
     image: postgres:16
-    env_file: .env
-    environment: { PGHOST: postgres }
+    logging: { driver: json-file, options: { max-size: "20m", max-file: "5" } }
+    environment: { PGHOST: postgres, POSTGRES_USER: "${POSTGRES_USER}", POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: "${POSTGRES_DB}" }
     volumes: ["./db:/db:ro", "./scripts:/scripts:ro"]
     # sed retire les CR : une copie Windows (CRLF) ferait échouer sh dès « set -e »
     command: ["sh", "-c", "sed 's/\\r$$//' /scripts/migrate.sh > /tmp/migrate.sh && exec sh /tmp/migrate.sh"]
     depends_on: { postgres: { condition: service_healthy } }
   redis:
+    <<: *base
     container_name: ange-prod-redis
     image: redis:7
     healthcheck: { test: ["CMD","redis-cli","ping"], interval: 5s, retries: 10 }
   backend:
+    <<: *base
     container_name: ange-prod-backend
     image: angemoniaque-backend:prod
     build: { context: "${BACKEND_PATH:-../backend}" }
     env_file: .env
     # GOOGLE_MOCK=0 : jamais de connexion Google simulée en production (sans clés Google, le bouton est désactivé).
-    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0" }
+    environment: { DATABASE_URL: "postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}", REDIS_URL: "redis://redis:6379", GOOGLE_MOCK: "0", PUBLIC_URL: "https://${DOMAIN}" }
+    # Port local seulement : l'agent de maintenance du serveur appelle /agent/* ici (Nginx refuse /api/agent/ depuis Internet).
+    ports: ["127.0.0.1:3000:3000"]
+    volumes: ["./geo:/geo:ro"]   # base de localisation des IP (scripts/geoip.sh, lancé par update.sh)
     depends_on: { postgres: { condition: service_healthy }, redis: { condition: service_healthy } }
   frontend:
+    <<: *base
     container_name: ange-prod-frontend
     image: angemoniaque-frontend:prod
     build: { context: "${FRONTEND_PATH:-../frontend}" }
     depends_on: [backend]
   nginx:
+    <<: *base
     container_name: ange-prod-nginx
     image: nginx:1.27
-    ports: ["80:80"]
-    volumes: [./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro]
+    ports: ["80:80", "443:443"]
+    environment: { DOMAIN: "${DOMAIN}" }
+    # Gabarit : l'image remplace ${DOMAIN} au démarrage (variables nginx comme $host intactes). Relit sa config toutes les 6 h
+    # pour prendre un certificat renouvelé.
+    volumes: [./nginx/nginx.conf:/etc/nginx/templates/default.conf.template:ro, ./certbot/conf:/etc/letsencrypt:ro, ./certbot/www:/var/www/certbot:ro]
+    command: ["sh", "-c", "(while sleep 6h; do nginx -s reload; done) & exec /docker-entrypoint.sh nginx -g 'daemon off;'"]
     depends_on: [backend, frontend]
+  certbot:
+    <<: *base
+    container_name: ange-prod-certbot
+    image: certbot/certbot:v3.0.1
+    volumes: [./certbot/conf:/etc/letsencrypt, ./certbot/www:/var/www/certbot]
+    entrypoint: ["sh", "-c", "trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done"]
   pgadmin:
+    <<: *base
     container_name: ange-prod-pgadmin
-    image: dpage/pgadmin4
-    env_file: .env
-    ports: ["5050:80"]
+    image: dpage/pgadmin4:8.14
+    environment: { PGADMIN_DEFAULT_EMAIL: "${PGADMIN_DEFAULT_EMAIL}", PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD}" }
+    ports: ["127.0.0.1:5050:80"]   # outils d'administration : jamais exposés sur Internet (ssh -L 5050:127.0.0.1:5050 serveur)
   portainer:
+    <<: *base
     container_name: ange-prod-portainer
-    image: portainer/portainer-ce
-    ports: ["9000:9000"]
+    image: portainer/portainer-ce:2.21.4
+    ports: ["127.0.0.1:9000:9000"]   # Portainer = socket Docker = root sur l'hôte : local seulement (tunnel SSH)
     volumes: [/var/run/docker.sock:/var/run/docker.sock, portainer:/data]
 volumes: { pgdata: {}, portainer: {} }
