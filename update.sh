@@ -13,6 +13,11 @@ BACK="${BACKEND_PATH:-../backend}" FRONT="${FRONTEND_PATH:-../frontend}"
 step() { printf '\n\033[1;33m==> %s\033[0m\n' "$*"; }
 [ -f .env ] || { echo ".env manquant : lancez d'abord ./install.sh"; exit 1; }
 
+if [ "$MODE" = prod ]; then
+  # Un seul déploiement à la fois, git pull compris (push simultanés sur infra, back et front : trois déploiements continus) ; les suivants attendent.
+  exec 9>/tmp/angemoniaque-update.lock; flock 9
+fi
+
 # Récupère un dépôt ; affiche « oui » si package.json / package-lock.json ont changé.
 pull() {
   local dir=$1 before="${2:-$(git -C "$1" rev-parse HEAD)}"   # 2e argument : commit de départ (avant un changement de branche)
@@ -38,10 +43,6 @@ if [ "$PULL" = yes ]; then
   NPM_BACK="$(pull "$BACK" "$b0")"; NPM_FRONT="$(pull "$FRONT" "$f0")"
 fi
 
-if [ "$MODE" = prod ]; then
-  # Un seul déploiement à la fois (push simultanés sur infra, back et front : trois déploiements continus).
-  exec 9>/tmp/angemoniaque-update.lock; flock 9
-fi
 step "Localisation des IP (base DB-IP, mensuelle)"
 ./scripts/geoip.sh
 step "Base de données : migrations manquantes"
