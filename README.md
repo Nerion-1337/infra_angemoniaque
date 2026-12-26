@@ -17,6 +17,7 @@ PgAdmin, Portainer, Postgres et le back en direct n'écoutent que sur la machine
 - **Après une modification** (front, back ou base) : `./update.sh` (DEV) ou `./update.sh prod`. `git pull` des trois dépôts, migrations manquantes, `npm install` si `package.json` a changé (DEV), redémarrage (DEV) ou reconstruction des images (PROD), puis affiche les dernières migrations. `--no-pull` : sans `git pull`.
 - **Windows (PowerShell)** : `.\install.ps1` / `.\update.ps1` (mêmes étapes ; `.\install.ps1 prod`, `.\update.ps1 prod`, `.\update.ps1 -NoPull`). Scripts bloqués : une fois `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Les `.sh` sont pour Linux / macOS / Git Bash.
 - Les deux se relancent sans risque : ni `.env` ni la base ne sont effacés.
+- **Portainer et PgAdmin** (PROD) : mis à jour chaque dimanche par cron (`scripts/update-tools.sh`, à installer une fois avec `--install-cron`).
 
 ## Connexion avec Google
 Variables d'environnement `GOOGLE_CLIENT_ID` et `GOOGLE_CLIENT_SECRET` : dans le fichier `.env` d'infra ou dans l'environnement du shell qui lance `docker compose` (le shell l'emporte) ; les trois fichiers compose les transmettent explicitement au back. Aussi :

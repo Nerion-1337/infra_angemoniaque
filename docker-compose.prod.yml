@@ -68,13 +68,13 @@ services:
   pgadmin:
     <<: *base
     container_name: ange-prod-pgadmin
-    image: dpage/pgadmin4:8.14
+    image: dpage/pgadmin4:latest   # mis à jour chaque semaine : scripts/update-tools.sh
     environment: { PGADMIN_DEFAULT_EMAIL: "${PGADMIN_DEFAULT_EMAIL}", PGADMIN_DEFAULT_PASSWORD: "${PGADMIN_DEFAULT_PASSWORD}" }
     ports: ["127.0.0.1:5050:80"]   # outils d'administration : jamais exposés sur Internet (ssh -L 5050:127.0.0.1:5050 serveur)
   portainer:
     <<: *base
     container_name: ange-prod-portainer
-    image: portainer/portainer-ce:2.45.6
+    image: portainer/portainer-ce:lts   # mis à jour chaque semaine : scripts/update-tools.sh
     ports: ["127.0.0.1:9000:9000"]   # Portainer = socket Docker = root sur l'hôte : local seulement (tunnel SSH)
     volumes: [/var/run/docker.sock:/var/run/docker.sock, portainer:/data]
 volumes: { pgdata: {}, portainer: {} }

@@ -16,4 +16,4 @@ jobs:
       - uses: appleboy/ssh-action@0ff4204d59e8e51228ff73bce53f80d53301dee2
         # update.sh prod : git pull des 3 dépôts (main), sauvegarde de la base, migrations manquantes, images reconstruites.
         with: { host: "${{ secrets.HOST }}", username: "${{ secrets.USER }}", key: "${{ secrets.SSH_KEY }}", fingerprint: "${{ secrets.SSH_FINGERPRINT }}",
-                command_timeout: 30m, script: "cd /srv/angemoniaque/infra && ./update.sh prod" }
+                command_timeout: 30m, script: "cd /home/anarchy/projets/augurion/infra && ./update.sh prod" }
