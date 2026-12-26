@@ -74,7 +74,7 @@ services:
   portainer:
     <<: *base
     container_name: ange-prod-portainer
-    image: portainer/portainer-ce:2.21.4
+    image: portainer/portainer-ce:2.45.6
     ports: ["127.0.0.1:9000:9000"]   # Portainer = socket Docker = root sur l'hôte : local seulement (tunnel SSH)
     volumes: [/var/run/docker.sock:/var/run/docker.sock, portainer:/data]
 volumes: { pgdata: {}, portainer: {} }
