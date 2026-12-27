@@ -21,5 +21,7 @@ Schéma de la foi et des pactes réglés en admin. Rejouable.
 - `specializations.max_pacts` (NULL = règle par défaut) ; `faith_prayers` (journal des prières, supprimé avec la foi ou le personnage) ; prières « soin » effacées.
 - `game_config.faith` et `game_config.pact` créés s'ils manquent, proches de l'ancien comportement (+2 XP / or par fidèle, une prière / 72 h ; Force + Agilité transférées).
 
+- Migration 9C : `pact_groups` (onglets de compositions), `pact_tiers.group_id` (remplace `realm`, gardée mais plus lue), `specializations.pact_group_id` ; tous les rangs Ange / Démon passent à `pact_patron = true`.
+
 ## Tests
 Volume neuf et suite d'intégration du back (283 tests).
