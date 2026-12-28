@@ -2,11 +2,12 @@
 title: Migrations 21 et 24 : passage de rang (deux voies), rang temporaire, réapparition des monstres
 slug: rank-up-schema
 status: done
-updated: 2026-12-27
+updated: 2026-12-28
 files:
   - db/21_passage_de_rang.sql
   - db/24_rangs_respawn.sql
   - db/9D_passage_rang_sort.sql
+  - db/9E_places_des_rangs.sql
 symbols:
   - 
 tests:
@@ -21,6 +22,7 @@ Migration 21 : conditions de passage par rang et rang temporaire en cours. Migra
 - `monsters.respawn` BOOL (défaut vrai) et `monsters.respawn_limits` JSONB (défaut `[]`, `[{ kind: item|spell|resource, ref, max }]`) ; le délai reste `reincarnate_delay_h` (migration 12).
 - `characters.temp_rank` JSONB (NULL hors rang temporaire) : échéance + caractéristiques et rang d'avant.
 - Migration 9D : `characters.last_spell_id` / `last_spell_at` (dernier sort lancé par le personnage), pour la condition « sort juste avant ».
+- Migration 9E : `specializations.max_population_count` (NULL = %), `positions.map_since` (trigger au changement de monde).
 - Idempotente.
 
 ## Gotchas
