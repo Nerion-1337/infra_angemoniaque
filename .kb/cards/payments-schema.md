@@ -2,7 +2,7 @@
 title: Migrations 71-73, 89, 96, 97 : options payantes (Stripe), cosmétiques, places de personnage et de stockage, apparence 3D des races et rangs
 slug: payments-schema
 status: done
-updated: 2026-12-24
+updated: 2026-12-29
 files:
   - db/97_stockage_payant.sql
   - db/89_boutique_spectre.sql
@@ -10,6 +10,7 @@ files:
   - db/72_boutique_images.sql
   - db/73_boutique_mascottes.sql
   - db/96_boutique_lot3.sql
+  - db/9F_boutique_lot4.sql
 symbols:
   - 
 tests:
@@ -30,6 +31,8 @@ Schéma des options payantes et des apparences 3D ; premiers articles de la bout
 - 72 : 5 avatars (un par race + un toutes races, 1,99 / 1,49 €) et 5 blasons (4,99 €), WebP 256 px, idempotente par type + nom.
 - 73 : style mascotte (aura lumineuse, contour épais, ombrage) : 16 avatars, 4 par race (1,49 / 1,99 €), et 10 blasons (4,99 / 5,99 €), sort_order 20+, même format ; noms distincts du lot 72 (l'idempotence par nom ignorerait un doublon). Sources SVG générées par script (hors dépôt).
 - 96 (2026-12-24) : troisième lot, même style : 15 avatars (3 par race, 1,99 €), 8 blasons (4,99 €), 10 apparences 3D avec équipement (2 par race, 2,99 €, kind look, `model` = clé du catalogue du front, idempotente par clé), sort_order 30+ ; noms d'avatars et de blasons distincts des lots précédents.
+
+- 9F (2026-12-29) : `cosmetics.specialization_id` (article réservé à un rang, NULL = tous ; rang supprimé → NULL) ; quatrième lot : 15 avatars (3 par race, 1,99 €), 4 avatars réservés au rang qui porte l'apparence `spectre_death` (« La Mort » en production), 20 blasons (4 par esprit de race, race NULL, 4,99 €), 15 apparences (3 par race, 2,99 €), sort_order 50+.
 
 ## Tests
 `scripts/check-sql.sh` ; back `test/integration/shop.test.ts`.
